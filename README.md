@@ -250,7 +250,8 @@ the coding scheme are in English, the language of most answers.
 ## Authorship
 
 Designed and built by **Francisco Terán** (Applied Mathematics and Computing, Universidad San
-Francisco de Quito). The Delphi study, its questions and the coding scheme were designed by a
+Francisco de Quito) as his project in the USFQ research minor, under the supervision of
+**Jonathan Guillemot**. The Delphi study, its questions and the coding scheme were designed by a
 medical-education researcher at USFQ, who also acts as the expert coder. Code and documentation
 were written with the help of an AI coding assistant (Anthropic's Claude), under the author's
 direction; problem framing, design decisions and evaluation protocol are the author's.
