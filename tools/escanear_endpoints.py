@@ -24,7 +24,7 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-HOST = os.environ.get("DELPHI_HOST", "172.28.230.10")
+HOST = os.environ.get("DELPHI_HOST", "localhost")
 PUERTOS_HABITUALES = "12550-12570"
 TIMEOUT = 3.0
 

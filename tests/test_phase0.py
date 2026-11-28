@@ -373,6 +373,8 @@ def test_taxonomy_is_in_sync_with_emilys_document():
     delante en silencio. Este test regenera en un directorio aparte y compara."""
     import subprocess, shutil, tempfile, pathlib
     raiz = pathlib.Path(__file__).resolve().parent.parent
+    if not (raiz / "docs" / "emily_posturas_varias_opciones.json").exists():
+        pytest.skip("el documento de la experta no se publica; la prueba corre donde está")
     with tempfile.TemporaryDirectory() as tmp:
         copia = pathlib.Path(tmp) / "Delphi"
         for sub in ("docs", "pipeline", "tools"):

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this method or software, please cite it as below."
+title: "From free text to consensus: a reproducible LLM-based pipeline for round-by-round analysis of Delphi studies"
+type: software
+authors:
+  - family-names: "Terán"
+    given-names: "Francisco"
+    affiliation: "Universidad San Francisco de Quito"
+repository-code: "https://github.com/AgesFranciscoTeran/delphi-pipeline"
+url: "https://agesfranciscoteran.github.io/delphi-pipeline/sitio/"
+license: MIT
+date-released: "2026-11-28"
+keywords:
+  - Delphi method
+  - consensus measurement
+  - large language models
+  - qualitative coding
+  - medical education
+  - reproducibility

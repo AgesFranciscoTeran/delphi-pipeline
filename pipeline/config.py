@@ -35,7 +35,7 @@ API_KEY = _os.environ.get("DELPHI_API_KEY", "local")
 URL_LLM = _os.environ.get("DELPHI_LLM_URL", "https://ai.usfq.edu.ec/api/agents/llm/main/v1")
 MODEL_LLM = _os.environ.get("DELPHI_MODELO", "zai-org/GLM-5.3-Flash")
 
-URL_EMBEDDINGS = "http://172.28.230.10:12556/v1"
+URL_EMBEDDINGS = _os.environ.get("DELPHI_EMB_URL", "http://localhost:12556/v1")
 MODEL_EMBEDDINGS = "BAAI/bge-m3"
 
 # ── Determinismo y rendimiento de la extracción ──

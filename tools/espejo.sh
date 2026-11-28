@@ -7,7 +7,9 @@
 #   tools/espejo.sh traer   spark -> H200: sólo Resultados* (corridas hechas en spark).
 #   Añadir -n después del subcomando para ver qué haría sin copiar nada.
 set -euo pipefail
-SPARK=${SPARK:-fteran@172.21.230.33}
+# El destino (usuario@host) no va en el repo: se lee de ~/.delphi_espejo (SPARK=...).
+[ -f ~/.delphi_espejo ] && . ~/.delphi_espejo
+SPARK=${SPARK:?define SPARK=usuario@host en ~/.delphi_espejo}
 cd "$(dirname "$0")/.."
 modo=${1:-}; shift || true
 case "$modo" in

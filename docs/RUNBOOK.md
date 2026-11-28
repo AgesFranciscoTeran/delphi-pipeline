@@ -15,12 +15,15 @@ scripts resuelven sus rutas solos, así que da igual desde dónde se llamen.
 ```bash
 cd ~/Delphi
 
-# VPN activa; preguntar al servidor qué sirve hoy (la universidad los cambia sin aviso)
-python3 tools/escanear_endpoints.py           # barre 12550-12570 y sugiere la línea de config.py
-python3 tools/escanear_endpoints.py --probar  # además comprueba que genera, y mide latencia
+# Desde el 10-11-2026 el modelo se sirve por la API de TI (ver «Dos máquinas» al final):
+# source ~/.delphi_env  (DELPHI_LLM_URL y DELPHI_API_KEY; plantilla en delphi.env.example)
+# Con un servidor vLLM propio, preguntarle qué sirve hoy:
+DELPHI_HOST=<servidor> python3 tools/escanear_endpoints.py           # barre el rango de puertos
+DELPHI_HOST=<servidor> python3 tools/escanear_endpoints.py --probar  # además mide latencia
 
 pip install -r requirements.txt
-python3 -m pytest tests -q                    # 48 passed
+python3 -m pytest tests -q                    # todo pasa; la sincronía con el documento de la
+                                              # experta se salta si el documento no está
 python3 pipeline/run_smoke_offline.py         # corrida completa con LLM simulado -> Resultados_smoke/
 ```
 
@@ -259,7 +262,7 @@ El detalle de todo esto está en `docs/diagnostico_v2.md`.
 
 TI pasó el modelo a una API con clave personal (`https://ai.usfq.edu.ec/api/agents/llm/main/v1`,
 mismo modelo `zai-org/GLM-5.3-Flash`) y la red **no deja a la H200 llegar a esa API**. spark-adi
-(`172.21.230.33`) sí llega. Quedan así:
+sí llega. Quedan así:
 
 | | H200 (`~/Delphi`, host y contenedor `colab_fteran`) | spark-adi (`~/Delphi`) |
 |---|---|---|
@@ -272,7 +275,7 @@ Flujo de una corrida con el GLM:
 ```bash
 # en el host de la H200
 tools/espejo.sh subir                 # código, git y datos -> spark (no toca Resultados*)
-ssh fteran@172.21.230.33              # en spark: lanzar en tmux (ver tools/lanzar_v4f.sh)
+ssh "$SPARK"                          # en spark: lanzar en tmux (ver tools/lanzar_senales.sh)
 #   tmux new-session -d -s delphi "bash ~/Delphi/tools/lanzar_<corrida>.sh"
 tools/espejo.sh traer                 # cuando termina: Resultados* -> H200
 # regenerar el sitio en la H200 y hacer commit/push desde el host

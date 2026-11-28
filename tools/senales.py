@@ -8,7 +8,7 @@ Señales de esta etapa:
   comb regresión logística con validación cruzada (5 pliegues) sobre S0, S3p y S4
 
 Uso (contenedor de la H200):
-  python3 tools/senales.py Resultados_v4f [--ollama http://172.28.230.10:11434]
+  DELPHI_OLLAMA=http://<servidor>:11434 python3 tools/senales.py Resultados_v4f
 Salida: <res>/senales/05_senales.csv, resumen.json, curva_esfuerzo.png, cache de embeddings.
 """
 import argparse
@@ -287,7 +287,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("res")
     ap.add_argument("--k", type=int, default=3)
-    ap.add_argument("--ollama", default="http://172.28.230.10:11434")
+    ap.add_argument("--ollama", default=os.environ.get("DELPHI_OLLAMA", "http://localhost:11434"))
     ap.add_argument("--corrida", help="carpeta de la corrida con señales del GLM (p. ej. Resultados_v4f_k4)")
     a = ap.parse_args()
     out = os.path.join(a.res, "senales" + ("_" + os.path.basename(a.corrida.rstrip("/")) if a.corrida else ""))

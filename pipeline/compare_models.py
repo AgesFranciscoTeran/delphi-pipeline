@@ -32,7 +32,7 @@ from consensus_metrics import unit_from_raw, to_question_unit, derive_band
 # aviso— y cada vez costó una corrida entera de fallos antes de que alguien lo notara. Lo único
 # fijo son los puertos donde la universidad levanta vLLM.
 PUERTOS = [int(p) for p in _os.environ.get("DELPHI_PUERTOS", "12555,12559").split(",")]
-HOST = _os.environ.get("DELPHI_HOST", "172.28.230.10")
+HOST = _os.environ.get("DELPHI_HOST", "localhost")   # servidor vLLM propio (puertos abajo)
 
 # max_tokens: el de config.py sirve para todos. Antes se fijaba por modelo (512 para Gemma, que
 # respondía directo) y eso fue justo lo que rompió la primera corrida con GLM: los modelos de

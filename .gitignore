@@ -52,3 +52,8 @@ docs/*_comentarios.json
 # lo tomó: el instrumento completo, sin publicar, en un repo público.
 docs/*.docx
 docs/*.doc
+
+# Configuración con la clave de la API: nunca en el repo (plantilla: delphi.env.example)
+.delphi_env
+*.env
+!delphi.env.example
