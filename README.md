@@ -245,7 +245,9 @@ the coding scheme are in English, the language of most answers.
 Designed and built by **Francisco Terán** (Applied Mathematics and Computing, Universidad San
 Francisco de Quito) as a project in the USFQ research minor, under the supervision of
 **Jonathan Guillemot**. The Delphi study, its questions and the coding scheme were designed by a
-medical-education researcher at USFQ, who also acts as the expert coder.
+medical-education researcher at USFQ, who also acts as the expert coder. Code and documentation
+were written with the help of an AI coding assistant (Anthropic's Claude), under the author's
+direction; problem framing, design decisions and evaluation protocol are the author's.
 
 Code released under the [MIT License](LICENSE). The study's data and the expert's documents are
 not covered and are not distributed here. If you use the method, please cite it as described in
