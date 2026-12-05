@@ -5,6 +5,7 @@
 #   -> Si el repositorio es privado y prefieres versionarlas, comenta estas dos líneas.
 datos/*.xlsx
 datos/*.csv
+datos/calibracion/
 
 # ── Salidas del pipeline ──────────────────────────────────────────────────────
 # Se regeneran con ./run.sh, pesan, y contienen las respuestas del panel.

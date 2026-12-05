@@ -534,10 +534,9 @@ def portada():
   </table></div>
   <div class="callout">
     <span class="ct">Qué hay que hacer ahora, en orden</span>
-    <p><b>1. Etiquetar a ciegas</b> la muestra de validación (Emily y una segunda persona). La
-    validación del método necesita 200–300 respuestas etiquetadas por dos personas, repartidas
-    entre los cuatro paneles; hoy hay 44 y las etiqueta una sola.
-    <br><b>2. Revisar P3_Q7 y P4_Q6</b> (Emily), después de la hoja ciega.
+    <p><b>1. Segundo codificador</b> sobre la muestra de validación que ya codificó Emily (la
+    hoja B existe), para saber cuánto coinciden dos personas entre sí.
+    <br><b>2. Revisar P3_Q7 y P4_Q6</b> (Emily).
     <br><b>3. Poner el veredicto</b> a la hoja de contraste con las síntesis de los
     facilitadores.</p>
   </div>
@@ -554,17 +553,7 @@ def portada():
   dio la misma etiqueta en los treinta casos: 24 de opción y 6 numéricas. Se cumple en el voto
   consolidado y en cada una de las tres corridas por separado.</p>
 
-  <h3>Acuerdo con la codificación manual <span class="est e-wip">Modelo anterior</span></h3>
-  <p>Emily etiquetó a ciegas 44 respuestas sin ver la salida del sistema. Con el modelo anterior
-  coincidían en el 75 % (κ = 0,72), y leídas a nivel de postura, en 21 de 24: el rango habitual
-  entre dos codificadores humanos. <b>Ese número no se puede recalcular con la taxonomía
-  actual.</b> En 19 de las 44 respuestas Emily propuso una categoría que entonces no existía, y
-  las versiones v3 y v4 incorporaron varias de ellas («First years: A-F / Last years:
-  Pass-Fail», «With passing exam», «Final years»). Ahora el modelo elige justo esa opción y la
-  puntuación la cuenta como desacuerdo, porque compara contra etiquetas hechas para opciones que
-  ya no existen. Hace falta etiquetar de nuevo contra la v4. Lo más eficiente es hacerlo
-  directamente con la muestra de la validación formal: 200–300 respuestas estratificadas por
-  panel, con dos codificadores.</p>
+  {_parrafo_validacion()}
 
   <h3>Contraste con los facilitadores <span class="est e-wip">Modelo anterior</span></h3>
   <p>Con el modelo anterior, las conclusiones coincidían con las síntesis escritas a mano, y en
@@ -597,8 +586,175 @@ def portada():
                      "y lo que hace falta para cerrar el artículo de método.", nav, cuerpo)
 
 
+def _parrafo_validacion():
+    """Portada: acuerdo con Emily de la corrida oficial (tools/validacion_emily.py)."""
+    import json
+    ruta = os.path.join(datos.RUTA_RESULTADOS, "validacion", "resumen.json")
+    if not os.path.exists(ruta):
+        return ('<h3>Acuerdo con la codificación manual <span class="est e-wip">Pendiente</span></h3>'
+                '<p>Esta corrida todavía no tiene la validación contra Emily.</p>')
+    with open(ruta, encoding="utf-8") as f:
+        r = json.load(f)
+    v = r["voto"]
+    return f"""<h3>Acuerdo con la codificación manual <span class="est e-ok">Modelo actual</span></h3>
+  <p>Emily codificó a ciegas {r["n_hoja"]} respuestas, estratificadas por pregunta y ronda, sin ver
+  nada del sistema; {r["n"]} tienen etiqueta. El voto coincide con ella en el
+  <b>{_coma(100 * v["todas"]["acuerdo"], 1)} %</b> (κ {_coma(v["todas"]["kappa"])}):
+  {_coma(100 * v["opciones"]["acuerdo"], 0)} % en las preguntas de opciones y
+  {_coma(100 * v["numericas"]["acuerdo"], 0)} % en las numéricas; en las preguntas sí/no, la
+  postura coincide en el {_coma(100 * r["voto_postura"]["acuerdo"], 1)} %. El prompt está calibrado
+  con sus etiquetas de la ronda 1; el detalle, la calibración y qué respuestas conviene revisar
+  están en <a href="revision.html">Qué revisar a mano</a>. La validación anterior (44 respuestas,
+  75 %, κ 0,72) se hizo con otra taxonomía y no se compara.</p>"""
+
+
 def _coma(x, d=2):
     return f"{x:.{d}f}".replace(".", ",")
+
+
+def _seccion_calibracion(carpeta):
+    """Sección «Calibración con Emily»: corrida sin calibrar (la de las señales) contra la
+    calibrada (la carpeta de resultados). "" si son la misma o falta alguna validación."""
+    import json
+    import pandas as pd
+    base = os.path.join(os.path.dirname(os.path.abspath(carpeta)), "validacion")
+    cal = os.path.join(datos.RUTA_RESULTADOS, "validacion")
+    arch = "06_validacion_items.csv"
+    if (os.path.realpath(base) == os.path.realpath(cal)
+            or not all(os.path.exists(os.path.join(x, arch)) for x in (base, cal))):
+        return ""
+    with open(os.path.join(cal, "resumen.json"), encoding="utf-8") as f:
+        r = json.load(f)
+    a = pd.read_csv(os.path.join(base, arch))[["response_id", "question_type", "error"]]
+    b = pd.read_csv(os.path.join(cal, arch))[["response_id", "error"]]
+    m = a.merge(b, on="response_id", suffixes=("_b", "_c"))
+    m["ronda"] = m.response_id.str.extract(r"_R(\d)_")[0]
+    prueba, desarrollo = m[m.ronda != "1"], m[m.ronda == "1"]
+
+    def ac(g, col):
+        return _coma(100 * (1 - g[col].mean()), 1) + " %"
+
+    def par(g):
+        return f"{ac(g, 'error_b')} → <b>{ac(g, 'error_c')}</b>"
+
+    num = prueba.question_type.eq("quantitative")
+    mejora = int(((prueba.error_b == 1) & (prueba.error_c == 0)).sum())
+    empeora = int(((prueba.error_b == 0) & (prueba.error_c == 1)).sum())
+    v = r["voto"]["todas"]
+    adj = [x for x in r.get("avisos", []) if "adjudicada" in x]
+    return f"""
+<section id="calibracion">
+  <h2><span class="sec-n">05</span>Calibración con Emily</h2>
+  <p class="lead">Las etiquetas de Emily de la ronda 1 (tres por pregunta) se pusieron en el prompt
+  como ejemplos, con una regla escrita para los totales semanales («4 horas, dos días a la semana»
+  = 8 horas a la semana). Las rondas 2 y 3 ({len(prueba)} respuestas) se guardaron aparte y se
+  midieron una sola vez. <b>En esas rondas el acuerdo con Emily pasa de {par(prueba)}</b>: la
+  calibración corrige {mejora} respuestas y estropea {empeora}.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Respuestas</th><th>n</th><th>Sin calibrar → calibrado</th></tr></thead>
+    <tbody>
+      <tr><td>Rondas 2 y 3, numéricas</td><td>{int(num.sum())}</td><td>{par(prueba[num])}</td></tr>
+      <tr><td>Rondas 2 y 3, de opciones</td><td>{int((~num).sum())}</td><td>{par(prueba[~num])}</td></tr>
+      <tr><td>Ronda 2</td><td>{int(prueba.ronda.eq("2").sum())}</td><td>{par(prueba[prueba.ronda == "2"])}</td></tr>
+      <tr><td>Ronda 3</td><td>{int(prueba.ronda.eq("3").sum())}</td><td>{par(prueba[prueba.ronda == "3"])}</td></tr>
+      <tr><td>Ronda 1 (cada respuesta sin su propio ejemplo)</td><td>{len(desarrollo)}</td><td>{par(desarrollo)}</td></tr>
+    </tbody>
+  </table></div>
+  <p>La mejora es modesta y, con {len(prueba)} respuestas, su intervalo llega a cero (intervalo y
+  prueba de McNemar en docs/experimento_calibracion.md). Es la versión en producción: sobre toda
+  la muestra coincide con Emily en el {_coma(100 * v["acuerdo"], 1)} % (κ {_coma(v["kappa"])}), y
+  de ella salen las conclusiones de los paneles.</p>
+  <p>Calibrar también trae las lecturas de quien codifica. Un ejemplo de Emily codifica un «Yes, …
+  However, it can not be so subjective» como «No, subjective posture», y el modelo empezó a leer
+  igual respuestas parecidas: en P4_Q8 el empate de la ronda final aparece como mayoría en
+  contra. {len(adj)} etiquetas de P3_Q1 se adjudicaron (docs/adjudicaciones.csv): las bandas de
+  esa pregunta son horas por día, aunque el enunciado diga «por semana».</p>
+</section>
+"""
+
+
+def _seccion_validacion(carpeta, fs):
+    """Sección «Contra Emily»: acuerdo con la experta y señales contra el error (objetivo 2).
+
+    Lee <res>/validacion/ (tools/validacion_emily.py); "" si todavía no hay validación.
+    """
+    import json
+    import pandas as pd
+    # La validación de la misma corrida de las señales: se comparan con sus errores.
+    val = os.path.join(os.path.dirname(os.path.abspath(carpeta)), "validacion")
+    if not os.path.exists(os.path.join(val, "resumen.json")):
+        return ""
+    with open(os.path.join(val, "resumen.json"), encoding="utf-8") as f:
+        r = json.load(f)
+    items = pd.read_csv(os.path.join(val, "06_validacion_items.csv"))
+    t, puntajes, d = fs.calcular(carpeta, etiquetas=items)
+    ruta_svg = os.path.join(figuras.SALIDA, "fig_validacion.svg")
+    fs.dibujar(t, puntajes, [ruta_svg], idioma="es", textos=fs.TEXTOS_ERROR)
+    s = {x.key: x for x in t.itertuples()}
+
+    def pc(x, dec=0):
+        return _coma(100 * x, dec) + " %"
+
+    def auc(k):
+        x = s[k]
+        return f"AUC {_coma(x.auc)}, IC 95 % {_coma(x.ci_low)}–{_coma(x.ci_high)}"
+
+    v, al = r["voto"], r["senales"]["alarmas"]
+    corr = [x["todas"]["acuerdo"] for x in r["corridas"].values()]
+    err, sis = r["errores_sistematicos"]["errores"], r["errores_sistematicos"]["iguales_en_todas_las_corridas"]
+    tipos = r["tipos_desacuerdo"]
+    e2 = r["ejes_secundarios"].get("eje_2", {})
+    junta = al["cita_S5_R1"]
+    lista_tipos = "".join(f"<li>{n} {k}</li>" for k, n in sorted(tipos.items(), key=lambda kv: -kv[1]))
+    return f"""
+<section id="experta">
+  <h2><span class="sec-n">04</span>Contra Emily</h2>
+  <p class="lead">Emily codificó a ciegas {r["n_hoja"]} respuestas de la muestra de validación, sin
+  ver nada del modelo; {r["n"]} tienen etiqueta. Esta sección mide la corrida <b>sin calibrar</b>,
+  la misma de las señales; la calibrada está en la sección 05. <b>El voto coincide con ella en el
+  {pc(v["todas"]["acuerdo"], 1)}</b> (κ {_coma(v["todas"]["kappa"])}, IC 95 %
+  {_coma(v["todas"]["kappa_ic"][0])}–{_coma(v["todas"]["kappa_ic"][1])}): {pc(v["opciones"]["acuerdo"])}
+  en las preguntas de opciones y {pc(v["numericas"]["acuerdo"])} en las numéricas. En las preguntas
+  sí/no, la postura coincide en el {pc(r["voto_postura"]["acuerdo"], 1)}.</p>
+  <p>Cada corrida suelta coincide con Emily casi igual que el voto ({pc(min(corr), 1)} a
+  {pc(max(corr), 1)}). De los {err} desacuerdos, <b>{sis} son idénticos en las cuatro corridas</b>:
+  los errores del modelo son sobre todo sistemáticos y repetir no los muestra. Votar sirve para
+  que las etiquetas sean repetibles, no para acertar más.</p>
+  <p>Los desacuerdos, por tipo:</p>
+  <ul>{lista_tipos}</ul>
+  <p>En las numéricas vuelve a pesar el periodo: respuestas como «4 hours 3 days a week» que el
+  modelo lee como cuatro horas a la semana. En los ejes secundarios (de qué depende, cada cuánto)
+  coinciden en el {pc(e2.get("acuerdo", 0))} de {e2.get("n", 0)} respuestas, pero sólo en el
+  {pc(e2.get("acuerdo_alguno_habla") or 0)} de las {e2.get("n_alguno_habla", 0)} en que alguno de los
+  dos vio ese eje.</p>
+  <figure class="fig">{figuras.inline(ruta_svg)}
+    <figcaption><b>A.</b> Qué tan bien ordena cada señal las respuestas en que el voto difiere de
+    Emily. La combinación conserva los pesos ajustados a la inestabilidad: no se tocó mirando
+    estas etiquetas. <b>B.</b> Qué parte de los errores encuentra una persona que revisa de más a
+    menos sospechosas; el punto marca el 20 %.</figcaption></figure>
+  <h3>Qué señales encuentran los errores</h3>
+  <p>Ninguna es fuerte. La <b>combinación</b> ({auc("comb")}) encuentra el
+  {s["comb"].detected_at_20:.0f} % de los errores revisando el 20 %; las <b>reglas de código</b>
+  ({auc("R")}), el {s["R"].detected_at_20:.0f} %. Los <b>embeddings</b> ordenan mejor los errores de
+  las preguntas de opciones ({auc("S4")}), con un intervalo ancho. Las <b>probabilidades del
+  modelo</b> apuntan al revés ({auc("S2")}): estaba más seguro justo en las etiquetas que Emily
+  rechazó.</p>
+  <p>La <b>inestabilidad</b>, que exige cuatro corridas, no ordena mejor ({auc("inest")}): de las
+  {al["inestable"]["n"]} respuestas inestables {al["inestable"]["errores"]} son errores, pero ahí
+  está sólo una parte pequeña de los {err}.</p>
+  <p>Las <b>alarmas que se explican solas</b> (cita vacía, rasgos que contradicen la etiqueta,
+  número sin banda) marcan {junta["n"]} respuestas ({pc(junta["n"] / r["n"], 1)}), y
+  {junta["errores"]} son errores: aciertan cerca de la mitad de las veces, más del doble que
+  revisar al azar ({pc(err / r["n"], 1)}), pero encuentran sólo el {pc(junta["errores"] / err)} de
+  los errores.</p>
+  <div class="callout">
+    <span class="ct">Para el artículo</span>
+    <p>La revisión humana necesita dos partes: las alarmas, que son precisas, y una muestra al azar,
+    porque la mayoría de los errores son sistemáticos y no hacen sonar ninguna alarma. La muestra
+    al azar es, además, lo único que mide la exactitud.</p>
+  </div>
+</section>
+"""
 
 
 def pagina_revision():
@@ -608,11 +764,15 @@ def pagina_revision():
     """
     import glob
     import sys
-    carpetas = sorted(glob.glob(os.path.join(datos.RUTA_RESULTADOS, "senales_*")))
+    # Las señales se calcularon sobre una corrida sin calibrar (v4f); puede no ser la oficial.
+    raiz_senales = os.environ.get("DELPHI_SENALES", datos.RUTA_RESULTADOS)
+    carpetas = sorted(glob.glob(os.path.join(raiz_senales, "senales_*")))
     nav = ('<li><a href="index.html">← Los cuatro paneles</a></li>'
            '<li><a href="#problema">El problema</a></li>'
            '<li><a href="#senales">Las señales</a></li>'
            '<li><a href="#resultados">Resultados</a></li>'
+           '<li><a href="#experta">Contra Emily</a></li>'
+           '<li><a href="#calibracion">Calibración</a></li>'
            '<li><a href="#falta">Qué falta</a></li>')
     if not carpetas:
         return envoltura("Qué revisar a mano", "Experimento de señales.", nav,
@@ -646,6 +806,8 @@ def pagina_revision():
     misma, cambia, sin = (int(cp.get(k, 0)) for k in ("misma", "cambia", "sin"))
     cita_vacia = d.S3_cita.eq(0)
     rasgos = d.S5_alarmas.gt(0)
+    seccion_val = _seccion_validacion(carpeta, fs)
+    seccion_cal = _seccion_calibracion(carpeta)
 
     def auc(k):
         r = s[k]
@@ -661,10 +823,11 @@ def pagina_revision():
   qué elige una etiqueta. Revisar a mano las {n} respuestas anularía la ventaja de automatizar.
   La pregunta es <b>qué señal, calculada con una sola corrida, indica las respuestas que una
   persona debería revisar</b>.</p>
-  <p>Mientras no estén las etiquetas de Emily, la prueba es la <b>inestabilidad</b>: se corrió
-  cuatro veces el mismo prompt y se marcó cada respuesta cuya etiqueta cambia entre corridas. Una
-  buena señal debería poner esas respuestas al principio de la lista de revisión. El diseño se
-  fijó por escrito el 9-11-2026, antes de calcular nada (docs/experimento_senales.md).</p>
+  <p>Hay dos pruebas. La primera es la <b>inestabilidad</b>: se corrió cuatro veces el mismo
+  prompt y se marcó cada respuesta cuya etiqueta cambia entre corridas. La segunda, la que cuenta,
+  es el <b>error frente a Emily</b>, que codificó a ciegas una muestra de validación (sección 04).
+  Una buena señal debería poner esas respuestas al principio de la lista de revisión. El diseño
+  se fijó por escrito el 9-11-2026, antes de calcular nada (docs/experimento_senales.md).</p>
 </section>
 
 <section id="senales">
@@ -694,8 +857,8 @@ def pagina_revision():
   <h2><span class="sec-n">03</span>Resultados</h2>
   <p class="lead">De {n} respuestas, <b>{pos} cambian de etiqueta</b> entre las cuatro corridas
   ({_coma(100 * pos / n, 1)} %){f" y en {aparta} la cuarta corrida se aparta del voto de las otras tres" if aparta else ""}.
-  Ninguna señal de una sola corrida las encuentra bien: correr varias veces y votar sigue siendo
-  necesario.</p>
+  Ninguna señal de una sola corrida las encuentra bien: para que las etiquetas sean repetibles
+  hay que correr varias veces y votar.</p>
   <figure class="fig">{figuras.inline(ruta_svg)}
     <figcaption><b>A.</b> Qué tan bien ordena cada señal las respuestas inestables: 0,5 es el azar
     y 1 sería perfecto; la línea gris es el intervalo de confianza. <b>B.</b> Si una persona revisa
@@ -732,14 +895,17 @@ def pagina_revision():
   </div>
 </section>
 
+{seccion_val}
+{seccion_cal}
 <section id="falta">
-  <h2><span class="sec-n">04</span>Qué falta</h2>
-  <p>La prueba que cuenta es contra personas: <b>qué señales encuentran los errores del modelo
-  frente a las etiquetas de Emily</b> en la muestra de validación. Las señales de las {n}
-  respuestas ya están guardadas; cuando llegue la hoja, el análisis se corre sin volver a llamar
-  al modelo. Los umbrales y la combinación no se ajustan mirando esas etiquetas.</p>
-  <p>Hay que confirmar también si Emily vio las etiquetas del modelo al codificar: cambia cómo se
-  describe la validación.</p>
+  <h2><span class="sec-n">{"06" if seccion_cal else "05"}</span>Qué falta</h2>
+  <p><b>Un segundo codificador</b> sobre la misma muestra (la hoja B ya existe), para tener el
+  techo: cuánto coinciden dos personas entre sí. Sin eso, el acuerdo con Emily no tiene contra qué
+  compararse.</p>
+  <p>Los errores numéricos apuntan al instrumento más que al modelo: una pregunta que pide un
+  número debería pedir también la unidad y el periodo. La calibración usa sólo las etiquetas de
+  Emily de la ronda 1; las rondas 2 y 3 se midieron una vez y el prompt no se volvió a tocar
+  mirándolas.</p>
 </section>
 '''
     return envoltura("Qué revisar a mano",

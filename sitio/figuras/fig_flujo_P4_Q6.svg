@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-12T18:52:04.162536</dc:date>
+    <dc:date>2026-12-05T05:25:15.117101</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,42 +40,26 @@ z
    <g id="patch_3">
     <path d="M 137.320941 262.058838 
 C 193.087059 262.058838 193.087059 262.058838 248.853176 262.058838 
-L 248.853176 136.600884 
-C 193.087059 136.600884 193.087059 118.678319 137.320941 118.678319 
+L 248.853176 101.899747 
+C 193.087059 101.899747 193.087059 90.002215 137.320941 90.002215 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #2a78d6; opacity: 0.22"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #2a78d6; opacity: 0.22"/>
    </g>
    <g id="patch_4">
-    <path d="M 137.320941 118.678319 
-C 193.087059 118.678319 193.087059 73.604974 248.853176 73.604974 
-L 248.853176 48.513384 
-C 193.087059 48.513384 193.087059 90.002215 137.320941 90.002215 
+    <path d="M 137.320941 77.189487 
+C 193.087059 77.189487 193.087059 101.899747 248.853176 101.899747 
+L 248.853176 75.206565 
+C 193.087059 75.206565 193.087059 48.513384 137.320941 48.513384 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #2a78d6; opacity: 0.6"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #e34948; opacity: 0.6"/>
    </g>
    <g id="patch_5">
-    <path d="M 137.320941 77.189487 
-C 193.087059 77.189487 193.087059 136.600884 248.853176 136.600884 
-L 248.853176 111.509293 
-C 193.087059 111.509293 193.087059 48.513384 137.320941 48.513384 
-z
-" clip-path="url(#pdab4b0b37c)" style="fill: #e34948; opacity: 0.6"/>
-   </g>
-   <g id="patch_6">
     <path d="M 264.506824 262.058838 
 C 320.272941 262.058838 320.272941 262.058838 376.039059 262.058838 
-L 376.039059 86.417702 
-C 320.272941 86.417702 320.272941 86.417702 264.506824 86.417702 
-z
-" clip-path="url(#pdab4b0b37c)" style="fill: #2a78d6; opacity: 0.22"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 264.506824 73.604974 
-C 320.272941 73.604974 320.272941 73.604974 376.039059 73.604974 
 L 376.039059 48.513384 
 C 320.272941 48.513384 320.272941 48.513384 264.506824 48.513384 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #e34948; opacity: 0.22"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #2a78d6; opacity: 0.22"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -98,57 +82,41 @@ z
     </g>
    </g>
    <g id="matplotlib.axis_2"/>
-   <g id="patch_8">
+   <g id="patch_6">
     <path d="M 121.667294 262.058838 
 L 137.320941 262.058838 
 L 137.320941 90.002215 
 L 121.667294 90.002215 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_9">
+   <g id="patch_7">
     <path d="M 121.667294 77.189487 
 L 137.320941 77.189487 
 L 137.320941 48.513384 
 L 121.667294 48.513384 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #e34948; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #e34948; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_10">
+   <g id="patch_8">
     <path d="M 248.853176 262.058838 
 L 264.506824 262.058838 
-L 264.506824 86.417702 
-L 248.853176 86.417702 
-z
-" clip-path="url(#pdab4b0b37c)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 248.853176 73.604974 
-L 264.506824 73.604974 
 L 264.506824 48.513384 
 L 248.853176 48.513384 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #e34948; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
-   <g id="patch_12">
+   <g id="patch_9">
     <path d="M 376.039059 262.058838 
 L 391.692706 262.058838 
-L 391.692706 86.417702 
-L 376.039059 86.417702 
-z
-" clip-path="url(#pdab4b0b37c)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 376.039059 73.604974 
-L 391.692706 73.604974 
 L 391.692706 48.513384 
 L 376.039059 48.513384 
 z
-" clip-path="url(#pdab4b0b37c)" style="fill: #e34948; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p01eaf0ccc3)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_4">
     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #0b0b0b" transform="translate(7.2 14.798516)">P4_Q6 — ¿Deberían recibir clases magistrales?</text>
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #0b0b0b" transform="translate(7.2 25.700656)">2 de 7 cambian de postura entre la 1.ª y la 3.ª ronda</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #0b0b0b" transform="translate(7.2 25.700656)">1 de 7 cambian de postura entre la 1.ª y la 3.ª ronda</text>
    </g>
    <g id="text_5">
     <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="129.494118" y="178.375995" transform="rotate(-0 129.494118 178.375995)">6</text>
@@ -163,27 +131,18 @@ z
     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: end; fill: #52514e" x="113.840471" y="65.003748" transform="rotate(-0 113.840471 65.003748)">✕  En contra</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="256.68" y="176.583739" transform="rotate(-0 256.68 176.583739)">7</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="256.68" y="157.63158" transform="rotate(-0 256.68 157.63158)">8</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="256.68" y="63.404648" transform="rotate(-0 256.68 63.404648)">1</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="157.63158" transform="rotate(-0 383.865882 157.63158)">8</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="176.583739" transform="rotate(-0 383.865882 176.583739)">7</text>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="176.390582" transform="rotate(-0 399.519529 176.390582)">✓  A favor</text>
-   </g>
-   <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="63.404648" transform="rotate(-0 383.865882 63.404648)">1</text>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="63.211491" transform="rotate(-0 399.519529 63.211491)">✕  En contra</text>
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="157.438423" transform="rotate(-0 399.519529 157.438423)">✓  A favor</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pdab4b0b37c">
+  <clipPath id="p01eaf0ccc3">
    <rect x="7.2" y="35.700656" width="498.96" height="234.9"/>
   </clipPath>
  </defs>

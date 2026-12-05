@@ -589,7 +589,7 @@ def fig_argumentos(panel, png=False):
         fin = g[g.Round == g.Round.max()]
         cat, pal, orden, marcas = esquema(q, g.selected_option)
         pares = collections.Counter((cat(o), arg) for o, arg in zip(fin.selected_option, fin.argumento))
-        pares = {k: v for k, v in pares.items() if k[0] is not None}
+        pares = {k: v for k, v in pares.items() if k[0] is not None and pd.notna(k[1])}
         if not pares:
             continue
         izq = [c for c in orden if any(a_ == c for a_, _ in pares)]

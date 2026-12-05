@@ -43,6 +43,58 @@ SYSTEM_PROMPT = (
 )
 
 
+# ── calibración con la experta (docs/experimento_calibracion.md, 04-12-2026) ──
+# Tres variables, todas opcionales. Sin ellas el prompt es idéntico al de siempre y el caché
+# sigue valiendo; con ellas el texto del prompt cambia, y con él su hash y su clave de caché.
+#   DELPHI_EJEMPLOS   JSON {qid: [{response_id, response, codificacion}, ...]} en el orden en
+#                     que se usan (tools/calibracion.py). Tiene respuestas del panel: no se versiona.
+#   DELPHI_N_EJEMPLOS cuántos ejemplos por pregunta (los primeros de la lista; 99 = todos)
+#   DELPHI_REGLAS     texto con reglas de decisión generales (docs/calibracion_reglas.md)
+#   DELPHI_SOLO_IDS   JSON [response_id, ...]: extrae sólo esas respuestas
+def _leer(var, como_json=True):
+    ruta = os.environ.get(var)
+    if not ruta:
+        return None
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f) if como_json else f.read().strip()
+
+
+EJEMPLOS = _leer("DELPHI_EJEMPLOS") or {}
+N_EJEMPLOS = int(os.environ.get("DELPHI_N_EJEMPLOS", "99"))
+REGLAS = _leer("DELPHI_REGLAS", como_json=False) or ""
+_ids = _leer("DELPHI_SOLO_IDS")
+SOLO_IDS = set(_ids) if _ids else None
+if EJEMPLOS or REGLAS:
+    PROMPT_VERSION = (f"{PROMPT_VERSION}+cal(n={N_EJEMPLOS if EJEMPLOS else 0},"
+                      f"reglas={'si' if REGLAS else 'no'})")
+
+
+def _qid_de(rid):
+    m = re.match(r"Pan(\d+)_R\d+_Q(\d+)_", str(rid))
+    return f"P{m.group(1)}_Q{m.group(2)}" if m else None
+
+
+def _con_calibracion(prompt, rid):
+    """Reglas y ejemplos de la experta, justo antes del formato de salida.
+
+    Un ejemplo nunca es la respuesta que se clasifica (dejar uno fuera en desarrollo).
+    """
+    if rid is None or not (EJEMPLOS or REGLAS):
+        return prompt
+    partes = []
+    if REGLAS:
+        partes.append("Coding rules agreed with the study's expert coder:\n" + REGLAS)
+    ejemplos = [e for e in EJEMPLOS.get(_qid_de(rid), []) if e["response_id"] != rid][:N_EJEMPLOS]
+    if ejemplos:
+        partes.append("Responses to this same question coded by the study's expert coder. Apply "
+                      "her criteria; they are examples, not the response to classify:")
+        for e in ejemplos:
+            partes.append(f'Example response:\n"""{e["response"]}"""\nExpert coding: {e["codificacion"]}')
+    marca = "Respond ONLY with valid JSON"
+    assert marca in prompt
+    return prompt.replace(marca, "\n\n".join(partes) + "\n\n" + marca, 1)
+
+
 # ── prompts ──────────────────────────────────────────────────────────────────
 
 def _prev_round_note(round_num):
@@ -187,8 +239,9 @@ def resolve_axis(letra, opciones):
     return EJE_NA
 
 
-def build_prompt_for_type(tax, question_text, response_text, round_num):
-    return _con_ejes(_build_prompt_base(tax, question_text, response_text, round_num), tax)
+def build_prompt_for_type(tax, question_text, response_text, round_num, rid=None):
+    prompt = _con_ejes(_build_prompt_base(tax, question_text, response_text, round_num), tax)
+    return _con_calibracion(prompt, rid)
 
 
 def _build_prompt_base(tax, question_text, response_text, round_num):
@@ -496,7 +549,7 @@ def postprocess(parsed, tax):
 
 def extract_single(client, response_id, response_text, question_text, round_num, tax,
                    model=None, retries=None, max_tokens=None):
-    prompt = build_prompt_for_type(tax, question_text, response_text, round_num)
+    prompt = build_prompt_for_type(tax, question_text, response_text, round_num, rid=response_id)
     phash = prompt_hash(prompt)
     last_error = None
     # El presupuesto escala SÓLO ante un fallo por falta de presupuesto, y con techo. Reintentar
@@ -600,7 +653,7 @@ def plan_jobs(ind):
         if tax is None:
             continue
         prompt = build_prompt_for_type(tax, row[COL_QUESTION_TEXT], row[COL_RESPONSE],
-                                       int(row[COL_ROUND]))
+                                       int(row[COL_ROUND]), rid=row["response_id"])
         phash = prompt_hash(prompt)
         jobs.append({"rid": row["response_id"], "key": cache_key(row["response_id"], MODEL_LLM, phash),
                      "text": row[COL_RESPONSE], "question_text": row[COL_QUESTION_TEXT],
@@ -781,6 +834,11 @@ def main():
     if not os.path.exists(ind_path):
         raise FileNotFoundError("Run preprocess.py first.")
     ind = pd.read_csv(ind_path)
+    if SOLO_IDS is not None:
+        ind = ind[ind["response_id"].isin(SOLO_IDS)].reset_index(drop=True)
+        print(f"DELPHI_SOLO_IDS: sólo {len(ind)} respuestas")
+    if EJEMPLOS or REGLAS:
+        print(f"Calibración: {PROMPT_VERSION}")
     print(f"Loaded {len(ind)} individual responses")
     cache, jobs = run_extraction(ind)
     df = build_extraction_df(ind, cache, jobs)

@@ -1,0 +1,9 @@
+key,signal,n,positives,auc,ci_low,ci_high,detected_at_10,detected_at_20,detected_at_30
+S0,Response length (baseline),242,54,0.4153,0.3345,0.5027,5.5556,12.9630,20.3704
+S4,"Embeddings, bge-m3*",134,24,0.6705,0.5533,0.7791,20.8333,37.5000,41.6667
+S2,Token probabilities,242,54,0.3333,0.2536,0.4140,7.4074,11.1111,14.8148
+S3,Verified quotation,242,54,0.5396,0.5005,0.5908,16.6667,27.7778,46.2963
+S5,Atomic features,242,54,0.5779,0.5244,0.6346,24.0741,33.3333,50.0000
+R,Code rules,242,54,0.5971,0.5208,0.6741,14.8148,31.4815,44.4444
+comb,Combined (cross-validated),242,54,0.6316,0.5396,0.7197,24.0741,33.3333,46.2963
+inest,"Instability, four runs†",242,54,0.5754,0.5276,0.6260,20.3704,29.6296,46.2963

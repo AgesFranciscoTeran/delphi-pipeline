@@ -131,3 +131,31 @@ Los «números perdidos» de la etapa 1 eran, en su mayoría, un artefacto de es
   0,66 / 36 %. En categóricas: combinación 0,70 / 48 %, R 0,65, S2 0,60, S4 0,60.
 - Límite de S3: se le mostró la banda del modelo; en las respuestas con número pero banda nula
   vio «no number / no band was assigned». Afecta a pocas respuestas; no se repite la llamada.
+
+**03-12-2026 — objetivo 2, error contra Emily** (`tools/validacion_emily.py`, salida en
+`Resultados_v4f/validacion/`; sin llamadas al GLM). Hoja ciega de Emily, 244 respuestas; 242 con
+etiqueta (dos vacías). Lectura de la hoja:
+
+- Las etiquetas se ubican por el **texto** de la opción en la taxonomía vigente: en P1_Q3 y P3_Q3
+  la hoja (9-11) tiene el eje principal y el eje 2 en el orden anterior al cambio del 10-11.
+  Siete etiquetas con erratas al copiar se leyeron por la letra (se listan como avisos).
+- Eje principal vacío con algo en otro eje = «sólo otro eje» (20 respuestas), como
+  `solo_otro_eje` del consenso. Eje secundario vacío = «No aplica».
+- Las notas «también puede ser X» dan una lectura tolerante; la que se reporta es la estricta.
+
+Resultados: el voto coincide en el 77,7 % (κ 0,76); 82,0 % en opciones, 70,7 % en numéricas;
+postura 93,8 % (80). Cada corrida suelta, 77,3–78,5 %. De 54 errores, 44 son idénticos en las
+cuatro corridas: votar da repetibilidad, no exactitud. Señales (AUC contra el error): combinación
+0,63, reglas 0,60, rasgos 0,58, cita 0,54, inestabilidad (cuatro corridas) 0,58, embeddings 0,67
+(sólo opciones, IC ancho), probabilidades 0,33 (al revés), longitud 0,42. Las alarmas que se
+explican solas (cita vacía, rasgos, número sin banda) marcan 31 (12,8 %) y 15 son errores.
+
+La combinación conserva los pesos ajustados a la inestabilidad (objetivo 1); ningún umbral se
+tocó. El pipeline tampoco: los errores numéricos (periodo ambiguo, números no extraídos) quedan
+como hallazgo del instrumento, no como algo que corregir mirando estas etiquetas.
+
+**05-12-2026 — adjudicaciones.** Dos etiquetas de Emily en P3_Q1 (bandas por día) se adjudicaron
+(`docs/adjudicaciones.csv`, ver `docs/experimento_calibracion.md`). Objetivo 2 recalculado: voto
+78,5 % (κ 0,77), 52 errores (42 idénticos en las cuatro corridas); AUC contra el error:
+combinación 0,63, reglas 0,61, rasgos 0,58, cita 0,54, inestabilidad 0,58, embeddings 0,67,
+probabilidades 0,31, longitud 0,43. Ninguna conclusión cambia.

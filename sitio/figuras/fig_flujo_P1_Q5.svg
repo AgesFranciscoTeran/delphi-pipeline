@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-12T18:52:00.905991</dc:date>
+    <dc:date>2026-12-05T05:25:11.219390</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,23 +43,23 @@ C 193.087059 262.058838 193.087059 262.058838 248.853176 262.058838
 L 248.853176 48.513384 
 C 193.087059 48.513384 193.087059 48.513384 137.320941 48.513384 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #2a78d6; opacity: 0.22"/>
+" clip-path="url(#pef34935685)" style="fill: #2a78d6; opacity: 0.22"/>
    </g>
    <g id="patch_4">
     <path d="M 264.506824 262.058838 
 C 320.272941 262.058838 320.272941 262.058838 376.039059 262.058838 
-L 376.039059 118.678319 
-C 320.272941 118.678319 320.272941 109.526371 264.506824 109.526371 
+L 376.039059 90.002215 
+C 320.272941 90.002215 320.272941 79.019877 264.506824 79.019877 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #2a78d6; opacity: 0.22"/>
+" clip-path="url(#pef34935685)" style="fill: #2a78d6; opacity: 0.22"/>
    </g>
    <g id="patch_5">
-    <path d="M 264.506824 109.526371 
-C 320.272941 109.526371 320.272941 105.865591 376.039059 105.865591 
+    <path d="M 264.506824 79.019877 
+C 320.272941 79.019877 320.272941 77.189487 376.039059 77.189487 
 L 376.039059 48.513384 
 C 320.272941 48.513384 320.272941 48.513384 264.506824 48.513384 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #2a78d6; opacity: 0.6"/>
+" clip-path="url(#pef34935685)" style="fill: #2a78d6; opacity: 0.6"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -88,7 +88,7 @@ L 137.320941 262.058838
 L 137.320941 48.513384 
 L 121.667294 48.513384 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pef34935685)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 248.853176 262.058838 
@@ -96,27 +96,27 @@ L 264.506824 262.058838
 L 264.506824 48.513384 
 L 248.853176 48.513384 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pef34935685)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 376.039059 262.058838 
 L 391.692706 262.058838 
-L 391.692706 118.678319 
-L 376.039059 118.678319 
+L 391.692706 90.002215 
+L 376.039059 90.002215 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pef34935685)" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 376.039059 105.865591 
-L 391.692706 105.865591 
+    <path d="M 376.039059 77.189487 
+L 391.692706 77.189487 
 L 391.692706 48.513384 
 L 376.039059 48.513384 
 z
-" clip-path="url(#pb8409e11b4)" style="fill: #e34948; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#pef34935685)" style="fill: #e34948; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_4">
     <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #0b0b0b" transform="translate(7.2 14.798516)">P1_Q5 — ¿Debería existir un organismo regulador imparcial?</text>
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #0b0b0b" transform="translate(7.2 25.700656)">2 de 7 cambian de postura entre la 1.ª y la 3.ª ronda</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #0b0b0b" transform="translate(7.2 25.700656)">1 de 7 cambian de postura entre la 1.ª y la 3.ª ronda</text>
    </g>
    <g id="text_5">
     <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="129.494118" y="157.63158" transform="rotate(-0 129.494118 157.63158)">7</text>
@@ -128,21 +128,21 @@ z
     <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="256.68" y="157.63158" transform="rotate(-0 256.68 157.63158)">7</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="192.714047" transform="rotate(-0 383.865882 192.714047)">5</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="178.375995" transform="rotate(-0 383.865882 178.375995)">6</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="192.520891" transform="rotate(-0 399.519529 192.520891)">✓  A favor</text>
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="178.182839" transform="rotate(-0 399.519529 178.182839)">✓  A favor</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="79.534956" transform="rotate(-0 383.865882 79.534956)">2</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="383.865882" y="65.196904" transform="rotate(-0 383.865882 65.196904)">1</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="79.3418" transform="rotate(-0 399.519529 79.3418)">✕  En contra</text>
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: start; fill: #52514e" x="399.519529" y="65.003748" transform="rotate(-0 399.519529 65.003748)">✕  En contra</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pb8409e11b4">
+  <clipPath id="pef34935685">
    <rect x="7.2" y="35.700656" width="498.96" height="234.9"/>
   </clipPath>
  </defs>

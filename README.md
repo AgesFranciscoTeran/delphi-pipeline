@@ -33,10 +33,11 @@ Analysis of Delphi Studies*.
 | Question types | 20 categorical, 10 numeric (hours, semesters, students), 2 hybrid |
 | Coding scheme | generated from the expert's document: stances, options, numeric bands, 18 secondary dimensions, 9 argument profiles |
 | Model | `zai-org/GLM-5.3-Flash`, served on university infrastructure; data never leave it |
-| Repetition | 3 independent runs per answer, majority vote; 94.7 % of labels unanimous, 0 without majority |
+| Repetition | 3 independent runs per answer, majority vote; 95.3 % of labels unanimous, 0 without majority |
 | Consensus criteria | fixed in writing on 15 October 2026, before final results (agreement ≥ 70 %, net change ≤ 15 %) |
-| Outcome (32 questions) | 14 consensus · 5 consensus not consolidated · 8 stable dissent · 1 not stabilised · 4 insufficient data |
-| Human validation | earlier taxonomy: 75 % agreement with a blind expert coder (κ = 0.72, 44 items); new 244-item sample with the current taxonomy in progress |
+| Calibration | the prompt carries the expert's labels for three round-1 answers per question as worked examples, plus one written rule (weekly totals) |
+| Outcome (32 questions) | 16 consensus · 6 consensus not consolidated · 7 stable dissent · 3 insufficient data |
+| Human validation | blind expert coding of 242 answers: 81.0 % agreement (κ = 0.80); on rounds not used for calibration, 82.9 % against 78.8 % without it |
 | Output | CSV tables per step, run manifests, and a static site generated from them (no number written by hand) |
 
 ---
@@ -65,6 +66,7 @@ the cached extraction, and `run.sh --solo-sitio` only rebuilds the site.
 | 6 | `sitio/build.py`, `sitio/figuras.py` | The results site and its figures, one page per panel |
 | – | `tools/senales.py`, `tools/senales_llm.py` | Experiment: which single-run signals flag answers for human review |
 | – | `pipeline/score_validation.py` | Agreement and Cohen's κ against human coders, with bootstrap intervals |
+| – | `tools/validacion_emily.py` | Validation of the current taxonomy: labels matched by option text, agreement per axis and per run, signals against expert error |
 
 ---
 
@@ -144,17 +146,35 @@ above 15 %).*
 
 | Measure | Result |
 |---|---|
-| Labels identical in all 3 runs (current taxonomy) | 94.7 % of 775 answers; none without a majority |
+| Labels identical in all 3 runs (current taxonomy, calibrated prompt) | 95.3 % of 775 answers; none without a majority |
 | Answers repeated word for word by a panelist between rounds | 30 of 30 receive the same label |
 | Earlier test-retest (5 runs) | 5.8 % of labels change between runs |
 
 ### Agreement with people
 
-- **Blind expert coding (earlier taxonomy).** The expert labelled 44 answers without seeing the
-  model's output: 75 % agreement, κ = 0.72, and 21 of 24 at the stance level — the usual range
-  between two human coders. The number cannot be recomputed with the current taxonomy, which added
-  several categories the expert proposed during that exercise, so a new sample of 244 answers,
-  stratified by question and round, is being labelled by two coders.
+- **Blind expert coding (current taxonomy).** The expert labelled a sample of 244 answers,
+  stratified by question and round, without seeing anything the model produced; 242 carry a
+  label. Two of her labels read a daily answer against the weekly wording of one question whose
+  bands are per day; they were adjudicated to the taxonomy's band and are listed in
+  [`docs/adjudicaciones.csv`](docs/adjudicaciones.csv). Without calibration, the voted label
+  agreed with hers in 78.5 % (95 % CI 73.1–83.5; κ = 0.77): 82.0 % on categorical questions and
+  72.8 % on numeric ones. On yes/no questions, where consensus is measured by stance, the stance
+  agreed in 93.8 % of 80 answers. Single runs agreed as often as the vote, and 42 of the 52
+  disagreements were identical in all four runs: the errors that remain are systematic, mostly
+  the period of numeric answers. A second coder, to measure the human–human ceiling, is pending.
+  Scoring: [`tools/validacion_emily.py`](tools/validacion_emily.py).
+- **Calibration with the expert's labels.** Her round-1 labels (three per question) were put in
+  the prompt as worked examples, with one written rule for weekly totals; rounds 2 and 3 (146
+  answers) were held out and scored once, with the design fixed beforehand
+  ([`docs/experimento_calibracion.md`](docs/experimento_calibracion.md)). Agreement on the
+  held-out rounds rose from 78.8 % to 82.9 % (+4.1 points, 95 % CI 0.0 to +8.2; McNemar
+  p = 0.11), mostly on numeric questions (74.5 → 80.9 %). The calibrated prompt is the one in
+  production: 81.0 % on the whole sample (κ = 0.80), and it changed the conclusion of 6 of the 32
+  questions. It also carries the coder's own readings: one example coded a conditional *yes* as
+  a *no*, and the model began to do the same in similar answers.
+- **Blind expert coding (earlier taxonomy).** An earlier round of 44 answers gave 75 % agreement,
+  κ = 0.72, and 21 of 24 at the stance level. The categories the expert proposed during that
+  exercise went into the current taxonomy.
 - **Facilitator syntheses (earlier taxonomy).** The study's facilitators wrote a synthesis of each
   round by hand. The pipeline's conclusions agreed with them on the 20 categorical questions; in
   two cases the synthesis was the one in error. The comparison sheet for the current run is
@@ -164,18 +184,25 @@ above 15 %).*
 
 ### Which answers should a person review?
 
-![Signals for human review](docs/articulo/fig_senales.png)
+![Signals against disagreement with the expert](docs/articulo/fig_validacion.png)
 
 Reviewing every label defeats the purpose of automating, so we asked which signals, computed from
 **a single run**, point to the answers worth reviewing. The design was fixed before computing any
-signal ([`docs/experimento_senales.md`](docs/experimento_senales.md)); the outcome used so far is
-instability across four runs (39 of 775 answers). Two rules derived from the coding scheme were the
-best signal (AUC 0.67; reviewing 20 % of answers finds 56 % of unstable ones). The model's own token
-probabilities were useless: after reasoning it is near-certain of every label, including those that
-change in another run. Embeddings (bge-m3) measure topic, not stance, and were close to chance. Most
-residual instability came from the instrument — numeric answers with an ambiguous period, nested
-options — rather than from the model's reading. Repeating runs and voting remains necessary. The test
-against human errors waits for the new validation sample. Draft write-up:
+signal ([`docs/experimento_senales.md`](docs/experimento_senales.md)), and nothing was tuned on the
+expert's labels. Two outcomes were tested, on the uncalibrated runs: instability across four runs
+(39 of 775 answers) and disagreement with the expert (52 of 242, shown above).
+
+- **Against instability,** two rules derived from the coding scheme were the best signal (AUC 0.67;
+  reviewing 20 % of answers finds 56 % of unstable ones).
+- **Against the expert,** no signal was strong: the combined score reached AUC 0.63 and finds a
+  third of the errors at 20 % reviewed. The alarms that explain themselves (an empty verified
+  quotation, contradicting atomic features, a number with no band) flag 13 % of answers, and about
+  half of what they flag is wrong, but they find only 29 % of the errors.
+- **The model's token probabilities** were useless for instability and pointed the wrong way for
+  error (AUC 0.31): it was most confident on labels the expert rejected.
+
+Repeating runs and voting keeps labels reproducible, but it does not make them more accurate. Human
+review therefore needs both the alarms and a random audit sample. Draft write-up:
 [`docs/articulo/senales.md`](docs/articulo/senales.md).
 
 ---
@@ -185,8 +212,10 @@ against human errors waits for the new validation sample. Draft write-up:
 - **Small panels.** Seven to ten panelists per panel: one person changes a share by 10–14 points,
   which is why stability and a minimum of five classified answers are required before calling
   consensus.
-- **Validation of the current taxonomy is in progress.** The κ above refers to the earlier taxonomy
-  and a single expert coder.
+- **One expert coder so far.** Agreement is measured against a single coder, the author of the
+  taxonomy; the human–human ceiling waits for the second coder. Calibrating with her labels aligns
+  the model with her readings, not with a wider truth. Numeric questions agree less (78 % after
+  calibration), mostly because answers leave the period ambiguous.
 - **The model changes underneath.** The university has replaced the served model without notice
   three times; a pre-flight check stops a run when the configured model is not served, and the
   model is part of the cache key, so runs are never mixed.
@@ -253,4 +282,4 @@ Code released under the [MIT License](LICENSE). The study's data and the expert'
 not covered and are not distributed here. If you use the method, please cite it as described in
 [`CITATION.cff`](CITATION.cff).
 
-*Status: November 2026 — validation in progress, manuscript in preparation.*
+*Status: December 2026 — expert validation done (second coder pending), manuscript in preparation.*

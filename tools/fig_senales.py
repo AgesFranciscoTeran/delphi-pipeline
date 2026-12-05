@@ -5,6 +5,8 @@ Lee <carpeta>/05_senales.csv (de tools/senales.py --corrida) y produce
   fig_senales_tabla.csv    los números de la figura (AUC, IC, % detectado al 10/20/30 %)
 Uso:  python3 tools/fig_senales.py Resultados_v4f/senales_Resultados_v4f_k4
 El sitio (sitio/build.py) llama a calcular() y dibujar(..., idioma="es") para su versión SVG.
+Objetivo 2 (error contra la experta): tools/validacion_emily.py llama a
+calcular(carpeta, etiquetas=<response_id, error>) y dibujar(..., textos=TEXTOS_ERROR).
 """
 import os
 import sys
@@ -31,6 +33,9 @@ NOMBRES = {
            "S2": "Probabilidades del modelo", "S3": "Cita verificada", "S5": "Rasgos atómicos",
            "R": "Reglas de código", "comb": "Combinación (val. cruzada)"},
 }
+# Sólo en el objetivo 2: la inestabilidad misma como señal (cuesta cuatro corridas, no una).
+NOMBRES["en"]["inest"] = "Instability, four runs†"
+NOMBRES["es"]["inest"] = "Inestabilidad, cuatro corridas†"
 TEXTOS = {
     "en": {"azar": "chance", "auc": "AUC for run-to-run instability (95% bootstrap CI)",
            "aleatoria": "random review", "x": "Responses reviewed, most suspicious first (%)",
@@ -43,6 +48,21 @@ TEXTOS = {
            "y": "Respuestas inestables encontradas (%)",
            "pie": "n = {n} respuestas, {pos} inestables entre cuatro corridas. Señales de una sola "
                   "corrida. *Sólo preguntas de opciones (n = {ncat})."},
+}
+TEXTOS_ERROR = {
+    "en": {"azar": "chance", "auc": "AUC for disagreement with the expert (95% bootstrap CI)",
+           "aleatoria": "random review", "x": "Responses reviewed, most suspicious first (%)",
+           "y": "Errors found (%)",
+           "pie": "n = {n} responses coded by the expert, {pos} where the voted label differs. "
+                  "Signals from a single run; the combination was fitted to instability, not to "
+                  "error. *Categorical questions only (n = {ncat}). †Requires four runs."},
+    "es": {"azar": "azar", "auc": "AUC para el desacuerdo con la experta (IC 95 %, bootstrap)",
+           "aleatoria": "revisión al azar",
+           "x": "Respuestas revisadas, de más a menos sospechosas (%)",
+           "y": "Errores encontrados (%)",
+           "pie": "n = {n} respuestas codificadas por la experta, {pos} en que el voto difiere. "
+                  "Señales de una sola corrida; la combinación se ajustó a la inestabilidad, no "
+                  "al error. *Sólo preguntas de opciones (n = {ncat}). †Requiere cuatro corridas."},
 }
 INK, MUTED, GRID, SURF = "#2b2a27", "#6b6a64", "#e6e5e0", "#fcfcfb"
 COLOR = {"comb": "#2a78d6", "R": "#1baf7a", "S5": "#eb6834"}
@@ -59,8 +79,13 @@ def curva(s, y):
     return np.r_[0, x] * 100, np.r_[0, np.cumsum(y[o]) / y.sum()] * 100
 
 
-def calcular(carpeta):
-    """(tabla por señal, puntajes {clave: (s, y)}, datos con la combinación)."""
+def calcular(carpeta, etiquetas=None):
+    """(tabla por señal, puntajes {clave: (s, y)}, datos con la combinación).
+
+    Sin `etiquetas`, el objetivo es la inestabilidad (objetivo 1). Con `etiquetas` (DataFrame
+    response_id, error), el objetivo es el error contra la experta en esas respuestas (objetivo
+    2); la combinación igual se ajusta con la inestabilidad de las 775, antes de filtrar.
+    """
     from sklearn.impute import SimpleImputer
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import roc_auc_score
@@ -76,13 +101,18 @@ def calcular(carpeta):
         make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression()),
         X.to_numpy(), y_all, cv=StratifiedKFold(5, shuffle=True, random_state=42),
         method="predict_proba")[:, 1]
+    lista, objetivo = SENALES, "inestable"
+    if etiquetas is not None:
+        d = d.merge(etiquetas[["response_id", "error"]], on="response_id")
+        d["inest"] = d.inestable
+        lista, objetivo = SENALES + [("inest", "inest", 1, "all")], "error"
     cat = d.question_type.isin(CAT) & d.S4_margen.notna()
 
     rng = np.random.default_rng(42)
     filas, puntajes = [], {}
-    for clave, col, signo, sub in SENALES:
+    for clave, col, signo, sub in lista:
         dd = d[cat] if sub == "cat" else d
-        s, y = puntaje(dd, col, signo), dd.inestable.to_numpy()
+        s, y = puntaje(dd, col, signo), dd[objetivo].to_numpy().astype(int)
         puntajes[clave] = (s, y)
         boots = []
         for _ in range(2000):
@@ -98,11 +128,11 @@ def calcular(carpeta):
     return pd.DataFrame(filas), puntajes, d
 
 
-def dibujar(t, puntajes, rutas, idioma="en"):
+def dibujar(t, puntajes, rutas, idioma="en", textos=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    nom, tx = NOMBRES[idioma], TEXTOS[idioma]
+    nom, tx = NOMBRES[idioma], (textos or TEXTOS)[idioma]
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED,
                          "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
                          "text.color": INK, "axes.spines.top": False,
@@ -123,7 +153,7 @@ def dibujar(t, puntajes, rutas, idioma="en"):
             a.text(r.ci_high + 0.012, yi, f"{r.auc:.2f}".replace(".", "," if idioma == "es" else "."),
                    va="center", fontsize=8, color=MUTED)
         a.set_yticks(yy, [nom[k] for k in t.key])
-        a.set_xlim(0.3, 0.92)
+        a.set_xlim(min(0.3, round(float(t.ci_low.min()) - 0.03, 2)), 0.92)
         a.set_ylim(-0.8, len(t) - 0.5)
         a.set_xlabel(tx["auc"])
         a.grid(axis="x", color=GRID, lw=0.8)
@@ -145,7 +175,7 @@ def dibujar(t, puntajes, rutas, idioma="en"):
         for yi in sorted(marcas):          # etiquetas a la derecha del 20 %, sin pisarse
             yt = max(yi, ult + 5)
             b.annotate(f"{yi:.0f}%", (20, yi), xytext=(23, yt), textcoords="data", fontsize=8,
-                       color=INK, va="center")
+                       color=INK, va="center", bbox=dict(fc=SURF, ec="none", pad=0.6))
             ult = yt
         b.axvline(20, color=GRID, lw=1)
         b.set_xlim(0, 100); b.set_ylim(0, 100)
