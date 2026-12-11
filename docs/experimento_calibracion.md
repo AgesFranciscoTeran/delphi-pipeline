@@ -248,8 +248,34 @@ Publicación (05-12-2026): README, `docs/articulo/senales.md` (sección de calib
 `docs/comparacion_estrella2020.md` (22 coinciden, 5 distinto estatus, 2 errores, 3 no
 sostenidas) y sitio. El sitio se construye con la corrida oficial y las señales de v4f:
 
-    DELPHI_RESULTADOS=$PWD/Resultados_v5 DELPHI_SENALES=$PWD/Resultados_v4f ./run.sh --solo-sitio
+    DELPHI_RESULTADOS=$PWD/Resultados_v5 DELPHI_SENALES_DIR=$PWD/Resultados_v4f ./run.sh --solo-sitio
 
-`DELPHI_SENALES` indica dónde están `senales_*` y su validación (las señales se calcularon con
+`DELPHI_SENALES_DIR` indica dónde están `senales_*` y su validación (las señales se calcularon con
 las cuatro corridas sin calibrar); la sección «Calibración» compara esa validación con la de
 `Resultados_v5`.
+
+## Nivel de razonamiento (11-12-2026, fijado antes de correr)
+
+TI confirma que GLM-5.3-Flash no permite apagar el razonamiento y recomienda `low`. La API acepta
+`reasoning_effort`; hasta v5 no se mandaba y regía el valor del servidor. En v5 cerca del 12 % de
+las respuestas agotó los 2.500 tokens y se repitió con más presupuesto.
+
+Prueba: prompt de v5 sin cambios, con `low` y con `high` (`DELPHI_ESFUERZO`), tres corridas, sólo
+sobre las 96 respuestas de desarrollo (ronda 1). Las rondas 2 y 3 no se usan. Se compara con v5:
+acuerdo con la experta, etiquetas que cambian, unanimidad, reintentos por tokens y tiempo. Sirve
+para decidir la configuración de corridas **futuras**; v5 sigue siendo la oficial. Un nivel se
+considera utilizable si su acuerdo no baja más de 2 puntos (2 de 96) respecto de v5 y su
+unanimidad no es menor. Con 96 respuestas no demuestra equivalencia.
+
+**11-12-2026** — resultado (desarrollo, 96 respuestas, voto de tres corridas):
+
+| Nivel | Acuerdo con la experta | Unanimidad | Reintentos por tokens, por corrida | Cambian frente a v5 | Segundos por corrida |
+|---|---|---|---|---|---|
+| v5 (valor del servidor) | 78,1 % | 93,8 % | 14, 9, 14 | — | 278–558 (corridas C2 de desarrollo) |
+| `low` | 79,2 % | 94,8 % | 0, 0, 0 | 6 | 13–14 |
+| `high` | 79,2 % | 96,9 % | 0, 0, 0 | 4 | 19–26 |
+
+Los dos cumplen el criterio. La diferencia de acuerdo es una respuesta (McNemar p = 1,0): no hay
+mejora, y con 96 respuestas tampoco queda demostrada la equivalencia. Los tiempos son de días
+distintos, con distinta carga del servidor. v5 no cambia. Una corrida nueva con otro nivel es otra
+configuración: hay que declararla y volver a medirla.

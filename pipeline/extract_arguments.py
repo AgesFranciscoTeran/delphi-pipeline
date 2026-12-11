@@ -387,9 +387,15 @@ def _to_number(x):
     return float(m.group(0).replace(",", ".")) if m else None
 
 
+# Nivel de razonamiento (`reasoning_effort`: low, high...). Vacío = el del servidor, como v5.
+ESFUERZO = os.environ.get("DELPHI_ESFUERZO", "").strip()
+
+
 def modo_decodificacion():
     """Firma del MODO en que se le pide al modelo, no sólo de lo que se le pide."""
-    return f"guided={int(bool(USE_GUIDED_JSON))},sinraz={int(bool(SIN_RAZONAMIENTO))}"
+    firma = f"guided={int(bool(USE_GUIDED_JSON))},sinraz={int(bool(SIN_RAZONAMIENTO))}"
+    # Sólo si está puesto: así las claves de las corridas anteriores no cambian.
+    return firma + (f",esfuerzo={ESFUERZO}" if ESFUERZO else "")
 
 
 def prompt_hash(prompt):
@@ -434,6 +440,8 @@ def call_llm(client, prompt, tax, model=None, max_tokens=None, con_lp=False):
         # JSON. vLLM lo desactiva por plantilla en los modelos que lo soportan; si el servidor
         # lo rechaza con 400, poner SIN_RAZONAMIENTO = False.
         extra["chat_template_kwargs"] = {"enable_thinking": False}
+    if ESFUERZO:
+        extra["reasoning_effort"] = ESFUERZO
     if extra:
         kwargs["extra_body"] = extra
     if con_lp:
@@ -624,6 +632,7 @@ def write_manifest(n_total, n_processed, n_failed, elapsed_s):
         "model": MODEL_LLM, "url": URL_LLM,
         "temperature": TEMPERATURE, "seed": SEED, "max_tokens": MAX_TOKENS,
         "guided_json": USE_GUIDED_JSON, "prompt_version": PROMPT_VERSION,
+        "reasoning_effort": ESFUERZO or None,
         "taxonomy_hash": taxonomy_hash(),
         "n_valid_responses": int(n_total), "n_processed_now": int(n_processed),
         "n_failed": int(n_failed), "elapsed_s": round(elapsed_s, 1),

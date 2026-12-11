@@ -765,7 +765,7 @@ def pagina_revision():
     import glob
     import sys
     # Las señales se calcularon sobre una corrida sin calibrar (v4f); puede no ser la oficial.
-    raiz_senales = os.environ.get("DELPHI_SENALES", datos.RUTA_RESULTADOS)
+    raiz_senales = os.environ.get("DELPHI_SENALES_DIR", datos.RUTA_RESULTADOS)
     carpetas = sorted(glob.glob(os.path.join(raiz_senales, "senales_*")))
     nav = ('<li><a href="index.html">← Los cuatro paneles</a></li>'
            '<li><a href="#problema">El problema</a></li>'
