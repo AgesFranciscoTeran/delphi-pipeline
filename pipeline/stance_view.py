@@ -2,7 +2,7 @@
 Vista por POSTURA (a favor / en contra / condicional) sobre la extracción existente.
 
 No llama al LLM ni reextrae: mapea la opción ya clasificada a su postura con
-stance_map.py (la estructura anidada de los documentos de Emily) y recalcula el
+stance_map.py (la estructura anidada de los documentos de la experta) y recalcula el
 consenso a ese nivel. El consenso del paper se mide sobre la postura; los
 calificadores se reportan como distribución.
 

@@ -13,16 +13,16 @@ El artículo es de metodología, con los cuatro paneles como casos. Título de t
 Resultados/*.csv  →  datos.py     →  tablas por panel
        │             figuras.py   →  figuras/*.svg (una tanda por panel)
        │             contenido.py →  texto editorial
-       └───────────────────────────→ build.py →  index.html + panel1..4.html
+       └───────────────────────────→ build.py →  index.html + panel1..4.html + revision.html
 ```
 
 **Una página por panel.** Los cuatro paneles son estudios independientes: ningún panelista
 participa en más de uno y, de las 32 preguntas, sólo una se repite entre paneles. Por eso no se
 agregan resultados ni se comparan entre sí. `index.html` es la portada que enlaza los cuatro.
 
-**Ningún número está escrito a mano.** Todas las tablas y todas las cifras del texto salen de
-`Resultados/*.csv` a través de `datos.py`. Lo único editorial son los textos de las decisiones
-pendientes y las lecturas de cada panel, y viven en `cabecera.py`, marcados como tales.
+**Los resultados no se escriben a mano.** Las tablas, las figuras y las cifras de la corrida salen de
+los CSV a través de `datos.py`. El texto editorial vive en `contenido.py` y en las plantillas de
+`build.py`; sus únicos números son fechas, criterios y comprobaciones antiguas ya cerradas.
 
 Esto no es purismo: una versión anterior tenía las tablas copiadas a mano y una de ellas quedó
 desactualizada en cinco de doce filas cuando cambió el tratamiento de unidades. Con esta
@@ -64,7 +64,10 @@ tocarlas. Sólo hacen falta para apuntar a los resultados de otra corrida.
 cd ~/Delphi
 ./run.sh                # pipeline completo + sitio
 ./run.sh --sin-llm      # recalcula y regenera el sitio sin volver a llamar al modelo
-./run.sh --solo-sitio   # sólo figuras + index.html
+./run.sh --solo-sitio   # sólo figuras + páginas
+
+# El sitio publicado (corrida oficial v5, señales medidas sobre v4f):
+DELPHI_RESULTADOS=$PWD/Resultados_v5 DELPHI_SENALES_DIR=$PWD/Resultados_v4f ./run.sh --solo-sitio
 
 git add -A && git commit -m "Actualiza resultados $(date +%F)" && git push
 ```
@@ -119,10 +122,10 @@ no publicados del panel y los desacuerdos con las síntesis de los facilitadores
 `push`, decidir:
 
 1. **No usar Pages.** `index.html` es autocontenido: se manda por correo y se abre con doble
-   clic. Si sólo lo van a leer Emily y Jonathan, es lo sensato.
+   clic. Si sólo lo van a leer la experta y el responsable del estudio, es lo sensato.
 2. **Repo privado con Pages**, que requiere GitHub Pro o **GitHub Education** — gratis con correo
    institucional. Es la buena opción si se quiere el enlace compartible.
-3. **Repo público, decidido por Jonathan.** Es su estudio. La página lleva
+3. **Repo público, decidido por el responsable del estudio.** Es su estudio. La página lleva
    `robots: noindex, nofollow`, así que no la indexan los buscadores, pero eso no la hace
    privada: cualquiera con el enlace la ve.
 
@@ -130,12 +133,8 @@ no publicados del panel y los desacuerdos con las síntesis de los facilitadores
 
 ## Notas
 
-- **Las dos κ.** El 0,72 del titular es el de la corrida que produjo estos resultados; el 0,79 de
-  la sección 8 es el mismo modelo sobre los mismos ítems en otra corrida. La diferencia es la
-  no-determinación del servidor entre corridas, y está explicada en la página.
-- **Los resultados numéricos son preliminares** hasta que se cierren las decisiones 5 y 6.
 - **Las figuras de red son ilustrativas, no estadística.** Con 7–10 nodos, centralidad y
   modularidad son inestables y no deben reportarse como resultado.
 - **Impresión:** hay reglas `@media print`; Ctrl/Cmd+P exporta a PDF sin el menú. Útil para
-  llevar las secciones 3, 4 y 6 a la sesión con Emily.
+  llevar las secciones 3, 4 y 6 a la sesión con la experta.
 - El diagnóstico técnico completo está en `claude/diagnostico-delphi-v2.md`, en el proyecto.

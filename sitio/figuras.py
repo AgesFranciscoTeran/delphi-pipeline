@@ -559,7 +559,7 @@ def fig_arbol(panel, png=False):
     return _guardar(fig, f"fig_arbol_panel{panel}", png)
 
 
-# ── 5. Argumentos: por qué (taxonomía de Emily) ───────────────────────────────
+# ── 5. Argumentos: por qué (taxonomía de la experta) ───────────────────────────────
 
 def _argumentos(panel):
     """Respuestas del panel con su argumento (04_argumentos.csv), o None si no existe."""
@@ -573,7 +573,7 @@ def _argumentos(panel):
 def fig_argumentos(panel, png=False):
     """
     Por qué responde el panel lo que responde: de la postura (u opción) de cada panelista en la
-    ronda final al argumento que da, en la taxonomía de Emily. Cada cinta son panelistas.
+    ronda final al argumento que da, en la taxonomía de la experta. Cada cinta son panelistas.
     Los argumentos van en gris neutro y con su nombre: el color queda para la postura.
     """
     from argumentos import ARGUMENTOS, NINGUNO
@@ -644,7 +644,7 @@ def fig_argumentos(panel, png=False):
 def fig_grafo(panel, png=False):
     """
     Grafo de ontología del panel: cada pregunta·postura (ronda final) unida a los perfiles de
-    argumento de Emily que la sostienen. A diferencia del árbol y de los grafos por pregunta,
+    argumento de la experta que la sostienen. A diferencia del árbol y de los grafos por pregunta,
     aquí los perfiles se COMPARTEN: un mismo argumento puede sostener posturas de preguntas
     distintas, y eso es lo que el grafo deja ver. No se junta con otros paneles: son estudios
     independientes.
@@ -718,7 +718,7 @@ def fig_grafo(panel, png=False):
         ax.text(XD + .3, yd[x], f"{x}  ({peso[x]})", ha="left", va="center", fontsize=8,
                 color=TINTA)
     ax.text(XI, -1.1, "Pregunta · postura (ronda final)", ha="center", fontsize=8, color=TINTA3)
-    ax.text(XD, -1.1, "Perfil de argumento (Emily)", ha="center", fontsize=8, color=TINTA3)
+    ax.text(XD, -1.1, "Perfil de argumento", ha="center", fontsize=8, color=TINTA3)
     ax.set_xlim(XI - 3.6, XD + 3.4)
     ax.set_ylim(H - .3, -1.6)
     ax.axis("off")
@@ -926,11 +926,11 @@ def fig_metodo(png=False):
     ax.add_patch(FancyBboxPatch((xv - .05, -1.15), W + .1, .72,
                                 boxstyle="round,pad=0.02,rounding_size=0.08", facecolor=PANEL,
                                 edgecolor=TINTA3, linewidth=1.0, linestyle=(0, (3, 2))))
-    ax.text(xv + W / 2, -.79, "Validación contra personas\n(dos codificadores, en curso)",
+    ax.text(xv + W / 2, -.79, "Validación contra personas\n(dos codificadores,\na ciegas)",
             ha="center", va="center", fontsize=7.6, color=TINTA2, linespacing=1.25)
     ax.add_patch(FancyArrowPatch((xv + W / 2, -.43), (xv + W / 2, -.03), arrowstyle="-|>",
                                  mutation_scale=10, color=TINTA3, lw=1.0, linestyle=(0, (3, 2))))
-    ax.text(1 * (W + GAP) + W / 2, -.32, "definida por Emily", ha="center", fontsize=7.2,
+    ax.text(1 * (W + GAP) + W / 2, -.32, "definida por la experta", ha="center", fontsize=7.2,
             color="#8a6d10")
     ax.set_xlim(-.1, len(pasos) * (W + GAP) - GAP + .1)
     ax.set_ylim(-1.3, H + .1)

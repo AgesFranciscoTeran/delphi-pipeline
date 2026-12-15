@@ -33,12 +33,12 @@ Analysis of Delphi Studies*.
 | Question types | 20 categorical, 10 numeric (hours, semesters, students), 2 hybrid |
 | Coding scheme | generated from the expert's document: stances, options, numeric bands, 18 secondary dimensions, 9 argument profiles |
 | Model | `zai-org/GLM-5.3-Flash`, served on university infrastructure; data never leave it |
-| Repetition | 3 independent runs per answer, majority vote; 95.3 % of labels unanimous, 0 without majority |
+| Repetition | 3 independent runs per answer, majority vote; 96.4 % of answers get the same label in all three, 0 without majority |
 | Consensus criteria | fixed in writing on 15 October 2026, before final results (agreement ≥ 70 %, net change ≤ 15 %) |
 | Calibration | the prompt carries the expert's labels for three round-1 answers per question as worked examples, plus one written rule (weekly totals) |
-| Outcome (32 questions) | 16 consensus · 6 consensus not consolidated · 7 stable dissent · 3 insufficient data |
+| Outcome (32 questions) | 15 consensus · 6 consensus not consolidated · 7 stable dissent · 4 insufficient data |
 | Human validation | blind expert coding of 242 answers: 81.0 % agreement (κ = 0.80); on rounds not used for calibration, 82.9 % against 78.8 % without it |
-| Output | CSV tables per step, run manifests, and a static site generated from them (no number written by hand) |
+| Output | CSV tables per step, run manifests, and a static site generated from them |
 
 ---
 
@@ -67,6 +67,7 @@ the cached extraction, and `run.sh --solo-sitio` only rebuilds the site.
 | – | `tools/senales.py`, `tools/senales_llm.py` | Experiment: which single-run signals flag answers for human review |
 | – | `pipeline/score_validation.py` | Agreement and Cohen's κ against human coders, with bootstrap intervals |
 | – | `tools/validacion_emily.py` | Validation of the current taxonomy: labels matched by option text, agreement per axis and per run, signals against expert error |
+| – | `tools/acuerdo_codificadores.py` | Agreement between the two human coders and of the system with each, on the same answers |
 
 ---
 
@@ -98,8 +99,7 @@ the cached extraction, and `run.sh --solo-sitio` only rebuilds the site.
    ends in one of four outcomes — consensus, consensus not consolidated, stable dissent, not
    stabilised — or *insufficient*, with sensitivity analyses at 75 % and 80 %.
 
-5. **A model is not deterministic, so it is repeated.** With temperature 0 and a fixed seed, two
-   runs still disagree on 3–6 % of labels (batching on the server). Each answer is classified in
+5. **A model is not deterministic, so it is repeated.** With temperature 0 and a fixed seed, two runs still disagree on 2–3 % of labels (batching on the server). Each answer is classified in
    three independent runs and the majority wins; what is reproducible is the archived cache and
    run manifest (model, prompt hash, coding-scheme hash, versions), not the parameters.
 
@@ -108,13 +108,14 @@ the cached extraction, and `run.sh --solo-sitio` only rebuilds the site.
    machine and the results live on another, the repository documents a two-machine workflow with a
    mirror script ([`docs/RUNBOOK.md`](docs/RUNBOOK.md)).
 
-7. **No number is written by hand.** Every table, figure and number on the site is read from the
-   pipeline's CSVs. An earlier hand-copied table went stale in five of twelve rows when unit handling
-   changed; regenerating the site now cannot produce that inconsistency.
+7. **Results are never copied by hand.** Every table, figure and result on the site is computed from
+   the pipeline's CSVs. Hand-copied numbers went stale twice: five of twelve rows of a table when unit
+   handling changed, and the stability and validation figures in the text when the calibrated run
+   replaced the previous one. What is still written by hand is prose, dates and criteria.
 
 8. **Diagnose, then test.** Problems found in the diagnosis of the first version (shifted
    options, silent unit assumptions, ties reported as dominant options, failed extractions counted
-   as valid) became regression tests. The suite has 74 tests on synthetic inputs and runs without
+   as valid) became regression tests. The suite has 76 tests on synthetic inputs and runs without
    data, model or network, in continuous integration.
 
 ---
@@ -146,8 +147,8 @@ above 15 %).*
 
 | Measure | Result |
 |---|---|
-| Labels identical in all 3 runs (current taxonomy, calibrated prompt) | 95.3 % of 775 answers; none without a majority |
-| Answers repeated word for word by a panelist between rounds | 30 of 30 receive the same label |
+| Labels identical in all 3 runs (current taxonomy, calibrated prompt) | 96.4 % of 775 answers; none without a majority |
+| Answers repeated word for word by a panelist in the next round | 34 of 35 receive the same label |
 | Earlier test-retest (5 runs) | 5.8 % of labels change between runs |
 
 ### Agreement with people
@@ -161,20 +162,41 @@ above 15 %).*
   72.8 % on numeric ones. On yes/no questions, where consensus is measured by stance, the stance
   agreed in 93.8 % of 80 answers. Single runs agreed as often as the vote, and 42 of the 52
   disagreements were identical in all four runs: the errors that remain are systematic, mostly
-  the period of numeric answers. A second coder, to measure the human–human ceiling, is pending.
+  the period of numeric answers.
   Scoring: [`tools/validacion_emily.py`](tools/validacion_emily.py).
+- **Second human coder.** A second person coded the same 244 answers blind. On the 215 that carry a
+  label from both people (original labels, no adjudication):
+
+  | Pair | Agreement (95 % CI) | κ |
+  |---|---|---|
+  | Expert and second coder | 69.8 % (63.7–76.3) | 0.68 |
+  | System and expert: uncalibrated / calibrated | 80.0 % / 81.9 % | 0.79 / 0.81 |
+  | System and second coder: uncalibrated / calibrated | 69.3 % / 72.1 % | 0.67 / 0.70 |
+
+  The second coder agrees with the system about as often as with the expert (difference −0.5
+  points uncalibrated, 95 % CI −5.6 to +4.7; +2.3 calibrated, −2.3 to +7.0). Where the two people
+  agree (150 answers), the calibrated system gives the same label in 139. Where they differ (65), it
+  sides with the expert in 37 and with the second coder in 16. Scoring:
+  [`tools/acuerdo_codificadores.py`](tools/acuerdo_codificadores.py).
 - **Calibration with the expert's labels.** Her round-1 labels (three per question) were put in
   the prompt as worked examples, with one written rule for weekly totals; rounds 2 and 3 (146
-  answers) were held out and scored once, with the design fixed beforehand
+  answers) were held out, with the design and the configuration fixed before scoring them
   ([`docs/experimento_calibracion.md`](docs/experimento_calibracion.md)). Agreement on the
-  held-out rounds rose from 78.8 % to 82.9 % (+4.1 points, 95 % CI 0.0 to +8.2; McNemar
-  p = 0.11), mostly on numeric questions (74.5 → 80.9 %). The calibrated prompt is the one in
-  production: 81.0 % on the whole sample (κ = 0.80), and it changed the conclusion of 6 of the 32
+  held-out rounds rose from 78.8 % to 82.9 % (+4.1
+  points, 95 % CI 0.0 to +8.2; McNemar p = 0.11; 82.2 % before one example was corrected after an
+  adjudication), mostly on numeric questions (74.5 → 80.9 %). The calibrated prompt is the one in
+  production: 81.0 % on the whole sample (κ = 0.80), and it changed the conclusion of 5 of the 32
   questions. It also carries the coder's own readings: one example coded a conditional *yes* as
   a *no*, and the model began to do the same in similar answers.
 - **Blind expert coding (earlier taxonomy).** An earlier round of 44 answers gave 75 % agreement,
   κ = 0.72, and 21 of 24 at the stance level. The categories the expert proposed during that
   exercise went into the current taxonomy.
+- **Published manual analysis.** The same four panels were analysed by hand in Estrella Porter et
+  al. (2020, *Medical Teacher*, [doi](https://doi.org/10.1080/0142159X.2020.1792865)). Comparing the
+  32 conclusions, with differences settled by reading the final-round answers: 21 match, 6 have the
+  same content but do not reach the 70 % criterion here, 2 are errors of the pipeline, and in 3 the
+  final-round answers do not support the published statement
+  ([question by question](docs/comparacion_estrella2020.md)).
 - **Facilitator syntheses (earlier taxonomy).** The study's facilitators wrote a synthesis of each
   round by hand. The pipeline's conclusions agreed with them on the 20 categorical questions; in
   two cases the synthesis was the one in error. The comparison sheet for the current run is
@@ -188,13 +210,13 @@ above 15 %).*
 
 Reviewing every label defeats the purpose of automating, so we asked which signals, computed from
 **a single run**, point to the answers worth reviewing. The design was fixed before computing any
-signal ([`docs/experimento_senales.md`](docs/experimento_senales.md)), and nothing was tuned on the
+signal ([`docs/experimento_senales.md`](docs/experimento_senales.md)), and no signal was tuned on the
 expert's labels. Two outcomes were tested, on the uncalibrated runs: instability across four runs
-(39 of 775 answers) and disagreement with the expert (52 of 242, shown above).
+(38 of 775 answers) and disagreement with the expert (52 of 242, shown above).
 
 - **Against instability,** two rules derived from the coding scheme were the best signal (AUC 0.67;
-  reviewing 20 % of answers finds 56 % of unstable ones).
-- **Against the expert,** no signal was strong: the combined score reached AUC 0.63 and finds a
+  reviewing 20 % of answers finds 55 % of unstable ones).
+- **Against the expert,** no signal was strong: the combined score reached AUC 0.62 and finds a
   third of the errors at 20 % reviewed. The alarms that explain themselves (an empty verified
   quotation, contradicting atomic features, a number with no band) flag 13 % of answers, and about
   half of what they flag is wrong, but they find only 29 % of the errors.
@@ -212,9 +234,11 @@ review therefore needs both the alarms and a random audit sample. Draft write-up
 - **Small panels.** Seven to ten panelists per panel: one person changes a share by 10–14 points,
   which is why stability and a minimum of five classified answers are required before calling
   consensus.
-- **One expert coder so far.** Agreement is measured against a single coder, the author of the
-  taxonomy; the human–human ceiling waits for the second coder. Calibrating with her labels aligns
-  the model with her readings, not with a wider truth. Numeric questions agree less (78 % after
+- **The system follows the expert's reading.** Two people agree on 70 % of labels; the system
+  agrees more with the expert, who wrote the taxonomy and whose labels calibrate the prompt. That
+  is alignment with her readings, not evidence that it codes better than a person. The second coder
+  wrote "NA" on the main axis of 39 answers; the 29 left without any label from them are excluded, and
+  counting those as "no option fits" lowers human–human agreement to 62.3 %. Numeric questions agree less (78 % after
   calibration), mostly because answers leave the period ambiguous.
 - **The model changes underneath.** The university has replaced the served model without notice
   three times; a pre-flight check stops a run when the configured model is not served, and the
@@ -234,7 +258,7 @@ OpenAI-compatible endpoint. Configuration is by environment variables; see
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests -q                 # 74 tests, no data, model or network needed
+python -m pytest tests -q                 # 76 tests, no data, model or network needed
 
 source ~/.delphi_env                      # DELPHI_LLM_URL, DELPHI_API_KEY, DELPHI_DATOS
 ./run.sh                                  # full pipeline and site
@@ -265,6 +289,8 @@ datos/               where the study's data go (not distributed)
 
 Documentation: [runbook](docs/RUNBOOK.md) · [consensus criteria](docs/criterios_consenso.md) ·
 [diagnosis and plan](docs/diagnostico_v2.md) · [signals experiment](docs/experimento_senales.md) ·
+[calibration experiment](docs/experimento_calibracion.md) ·
+[comparison with the published analysis](docs/comparacion_estrella2020.md) ·
 [coding-scheme review](docs/revision-posturas-varias-opciones.md) · [site](sitio/README.md).
 Code comments and working documents are in Spanish, the language of the study team; prompts and
 the coding scheme are in English, the language of most answers.
@@ -282,4 +308,4 @@ Code released under the [MIT License](LICENSE). The study's data and the expert'
 not covered and are not distributed here. If you use the method, please cite it as described in
 [`CITATION.cff`](CITATION.cff).
 
-*Status: December 2026 — expert validation done (second coder pending), manuscript in preparation.*
+*Status: December 2026 — validation with two human coders done, manuscript in preparation.*

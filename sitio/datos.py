@@ -359,6 +359,99 @@ def estabilidad_conclusiones():
             "n_cambian": len(cambian), "contra_mayoria": sorted(set(contra_mayoria))}
 
 
+def _etiqueta_principal(d):
+    """Etiqueta del eje principal: opción, o banda calculada por código en las numéricas."""
+    raiz = os.path.join(_RAIZ, "tools")
+    if raiz not in sys.path:
+        sys.path.insert(0, raiz)
+    from senales import con_banda_final
+    d = con_banda_final(d)
+    num = d.question_type.isin(["quantitative", "hybrid"])
+    return d.assign(etiqueta=d.selected_option.where(~num, d.band).fillna("(sin etiqueta)"))
+
+
+def validacion():
+    """validacion/resumen.json de la corrida (tools/validacion_emily.py), o None."""
+    p = os.path.join(RUTA_RESULTADOS, "validacion", "resumen.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def codificadores():
+    """validacion/acuerdo_codificadores.json (tools/acuerdo_codificadores.py), o None."""
+    p = os.path.join(RUTA_RESULTADOS, "validacion", "acuerdo_codificadores.json")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def acuerdo_preguntas(qids):
+    """(coincidencias, n) con la experta en esas preguntas, o None si no hay validación."""
+    p = os.path.join(RUTA_RESULTADOS, "validacion", "06_validacion_items.csv")
+    if not os.path.exists(p):
+        return None
+    v = pd.read_csv(p)
+    v = v[v.qid.isin(qids)]
+    return int((v.error == 0).sum()), len(v)
+
+
+def estabilidad_etiquetas():
+    """Cuántas respuestas no reciben la misma etiqueta en todas las corridas, y entre pares.
+
+    Con la etiqueta del eje principal, como el experimento de señales. None sin consolidación.
+    """
+    paso = next((x for x in reversed(manifiesto()) if x.get("step") == "consolidar"), None)
+    if not paso:
+        return None
+    base = os.path.dirname(os.path.abspath(RUTA_RESULTADOS))
+    ets = []
+    for c in paso.get("corridas", []):
+        p = os.path.join(base, c, "02_extracted.csv")
+        if not os.path.exists(p):
+            return None
+        d = pd.read_csv(p)
+        ets.append(_etiqueta_principal(d[d.is_valid_response.astype(bool)])
+                   .set_index("response_id").etiqueta)
+    t = pd.concat(ets, axis=1, keys=range(len(ets)))
+    pares = [float((t[i] != t[j]).mean()) for i in t for j in t if i < j]
+    return {"k": len(ets), "n": len(t), "inestables": int((t.nunique(axis=1) > 1).sum()),
+            "par_min": min(pares), "par_max": max(pares)}
+
+
+def respuestas_repetidas():
+    """Respuestas que un panelista repitió palabra por palabra en la ronda siguiente, y cuántas
+    recibieron la misma etiqueta: {"n", "iguales"}."""
+    d = cargar_extraidas()
+    d = _etiqueta_principal(d[d.is_valid_response.astype(bool)])
+    d = d.assign(t=d.Response.astype(str).str.lower().str.split().str.join(" "))
+    sig = d.assign(Round=d.Round - 1)
+    m = d.merge(sig, on=["Panel", "Question", "Panelist", "Round"], suffixes=("", "_s"))
+    m = m[m.t == m.t_s]
+    return {"n": len(m), "iguales": int((m.etiqueta == m.etiqueta_s).sum())}
+
+
+def parecido_medio(panel):
+    """Parecido medio entre panelistas por ronda: para cada par, la fracción de preguntas de
+    opción clasificadas para ambos en que eligen la misma; promedio sobre los pares."""
+    d = clasificadas()
+    d = d[d.Panel == panel]
+    out = []
+    for _, g in d.groupby("Round"):
+        piv = g.pivot_table(index="Panelist", columns="qid", values="selected_option",
+                            aggfunc="first")
+        filas, v = [piv.loc[i] for i in piv.index], []
+        for i in range(len(filas)):
+            for j in range(i + 1, len(filas)):
+                ambos = filas[i].notna() & filas[j].notna()
+                if ambos.any():
+                    v.append(float((filas[i][ambos] == filas[j][ambos]).mean()))
+        out.append(sum(v) / len(v) if v else float("nan"))
+    return out
+
+
 def manifiesto():
     """Datos de la corrida, si el pipeline dejó el manifiesto. {} si no hay.
 

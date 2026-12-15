@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Genera pipeline/taxonomy.py y pipeline/stance_map.py desde el documento de Emily.
+Genera pipeline/taxonomy.py y pipeline/stance_map.py desde el documento de la experta.
 
 Entrada:  docs/emily_posturas_varias_opciones.json  (lectura estructurada del .docx)
 Salida:   pipeline/taxonomy.py, pipeline/stance_map.py
@@ -10,7 +10,7 @@ Por qué existe
 --------------
 Hasta la v1 la taxonomía se transcribía a mano y `stance_map.py` reconstruía a mano la
 anidación que el documento tenía y la transcripción aplanaba. Dos transcripciones manuales
-del mismo documento es una de más: cuando Emily manda una versión nueva hay que repetir las
+del mismo documento es una de más: cuando la experta manda una versión nueva hay que repetir las
 dos y cualquier desajuste entre ellas es un bug silencioso.
 
 La v2 del documento declara la anidación de forma explícita (celda «- Yes» con sus
@@ -35,7 +35,7 @@ Las preguntas cuantitativas siguen siendo cuantitativas: se les actualizan las b
 su eje nominal de la v2 NO entra en la lista de opciones, porque convertirlas a nominal
 destruiría la capa numérica (valor + unidad), que es la que alimenta el consenso cuantitativo.
 Ese eje queda anotado en `extra_axes` para que no se pierda de vista: capturarlo de verdad es
-la medición multi-eje de la Fase 1, y necesita confirmación de Emily.
+la medición multi-eje de la Fase 1, y necesita confirmación de la experta.
 """
 import json
 import os
@@ -108,7 +108,7 @@ UNIDAD_CORREGIDA = {
     "P3_Q1": "hours/day",
 }
 
-# Bandas acordadas con Emily (documento «Decisiones para la reunión» del 02-10-2026; respuestas
+# Bandas acordadas con la experta (documento «Decisiones para la reunión» del 02-10-2026; respuestas
 # del 15-10-2026). Contiguas: un valor entre dos bandas («5 a 6 horas» -> 5,5) ya no cae en un
 # hueco que se resolvía con una regla nuestra. En admisión el 50 va a «More» y se añade «Many»
 # para no juntar a quien dice 60 con quien dice 120.
@@ -191,7 +191,7 @@ def descapitalizar(s):
 
 
 # Una opción que no cuelga de ninguna rama pero empieza así expresa una postura condicional.
-# Es una inferencia del generador, no del documento: Emily las escribe en una celda aparte,
+# Es una inferencia del generador, no del documento: la experta las escribe en una celda aparte,
 # en paralelo al Sí/No, no debajo de ninguno. Sin esta regla el pipeline perdería la postura
 # "conditional", que hoy existe y sostiene buena parte de la capa de posturas.
 PREFIJOS_CONDICIONALES = ("depends", "depending", "according to", "only if", "it depends")
@@ -312,7 +312,7 @@ def aplanar_ejes(ejes):
         for texto in opciones:
             if texto in ramas:
                 # Una opción con forma condicional que además cuelga de una rama: gana la
-                # posición en el documento, porque eso es lo que Emily escribió. Se avisa
+                # posición en el documento, porque eso es lo que la experta escribió. Se avisa
                 # porque las dos lecturas son defendibles y la elección cambia el resultado.
                 cuerpo = texto.split(", ", 1)[-1].lower()
                 if cuerpo.startswith(PREFIJOS_CONDICIONALES) and ramas[texto][0] != "Depends":
@@ -479,12 +479,12 @@ def py(v, sangria=0):
 
 
 CABECERA_TAX = '''"""
-Taxonomía de preguntas y opciones — definida y revisada por Emily (experta de dominio).
+Taxonomía de preguntas y opciones — definida y revisada por la experta de dominio.
 
 GENERADO por tools/build_taxonomy.py desde docs/emily_posturas_varias_opciones.json.
-NO EDITAR A MANO: edita el documento de Emily, vuelve a extraer el JSON y regenera.
+NO EDITAR A MANO: edita el documento de la experta, vuelve a extraer el JSON y regenera.
 
-Fuente: «Posturas varias opciones» v4 (Emily, 27-09-2026).
+Fuente: «Posturas varias opciones» v4 (la experta, 27-09-2026).
 
 Cómo se aplanó el árbol
 -----------------------
@@ -501,9 +501,9 @@ Tipos:
 
 'extra_axes' (sólo en preguntas cuantitativas) es lo que la v2 añade y esta corrida todavía
 NO mide: convertir esas preguntas a nominal destruiría la capa numérica. Medir varios ejes a
-la vez es la Fase 1 y necesita confirmación de Emily.
+la vez es la Fase 1 y necesita confirmación de la experta.
 
-Numeración de Emily -> nuestros IDs:
+Numeración de la experta -> nuestros IDs:
   Panel 1 -> #1-7   (P1_Q1 .. P1_Q7)
   Panel 2 -> #8-14  (P2_Q1 .. P2_Q7)
   Panel 3 -> #15-24 (P3_Q1 .. P3_Q10)
@@ -540,7 +540,7 @@ if __name__ == "__main__":
 CABECERA_STANCE = '''"""
 Mapa opción -> (postura, calificador).
 
-GENERADO por tools/build_taxonomy.py desde la anidación del documento de Emily.
+GENERADO por tools/build_taxonomy.py desde la anidación del documento de la experta.
 NO EDITAR A MANO.
 
 Antes esto era una transcripción manual: el documento anidaba las opciones bajo la postura,

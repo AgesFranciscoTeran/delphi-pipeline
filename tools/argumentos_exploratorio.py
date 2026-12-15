@@ -6,7 +6,7 @@
 
 Qué hace
 --------
-La taxonomía de argumentos (el porqué de cada postura) todavía no existe: la define Emily.
+La taxonomía de argumentos (el porqué de cada postura) todavía no existe: la define la experta.
 Mientras tanto, esto propone una a partir de los datos. Para cada pregunta de opción le pasa
 al modelo el resumen del argumento de cada respuesta (`core_argument`, que la extracción ya
 produce) y le pide de 3 a 6 temas de razones, más la asignación de cada respuesta a uno.
@@ -15,7 +15,7 @@ Después dibuja, para la ronda final, de qué postura (u opción) sale cada raz�
 Qué NO es
 ---------
 No es un resultado: los temas los propone el modelo en UNA corrida, sin validar. Sirve como
-borrador para que Emily construya la taxonomía de argumentos, y para ver si el grafo vale la
+borrador para que la experta construya la taxonomía de argumentos, y para ver si el grafo vale la
 pena. Por eso no va al sitio público. Salida: <resultados>/argumentos/ (JSON + figuras PNG).
 """
 import json

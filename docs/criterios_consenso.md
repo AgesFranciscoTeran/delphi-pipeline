@@ -1,6 +1,6 @@
 # Criterios de consenso
 
-**Fijados el 15 de octubre de 2026**, en la reunión con Emily, sobre el documento «Decisiones para
+**Fijados el 15 de octubre de 2026**, en la reunión con la experta, sobre el documento «Decisiones para
 la reunión» (preparado el 2 de octubre). Se eligieron desde la literatura Delphi y **antes** de
 recalcular los resultados: el documento no mostraba cómo cambiaba cada pregunta con cada opción.
 Si algún criterio cambia, se cambia esta fecha y se dice en el artículo.
@@ -30,7 +30,7 @@ Implementación: `pipeline/config.py` (constantes) y `pipeline/consensus_metrics
   semanal (descriptivo).
 
 Están en `tools/build_taxonomy.py` (`BANDAS_ACORDADAS`, `MEDIDA_ACORDADA`), no en el documento de
-Emily: si llega una versión nueva del documento, los acuerdos se mantienen.
+la experta: si llega una versión nueva del documento, los acuerdos se mantienen.
 
 ## Fuentes
 

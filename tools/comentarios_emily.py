@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Los comentarios de Word de Emily, indexados por pregunta.
+"""Los comentarios de Word de la experta, indexados por pregunta.
 
 Los escribe tools/leer_docx_emily.py al convertir el .docx. Van anclados: cada comentario sabe
 a qué pregunta pertenece y, cuando está pegado a una celda concreta, a qué opción.

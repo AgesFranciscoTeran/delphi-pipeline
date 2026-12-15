@@ -6,7 +6,7 @@ Muestra para la validación formal (Fase 3): hojas ciegas contra la taxonomía v
 
 Por qué existe
 --------------
-Las 44 etiquetas de Emily se hicieron contra una taxonomía que ya no existe: en 19 propuso una
+Las 44 etiquetas de la experta se hicieron contra una taxonomía que ya no existe: en 19 propuso una
 categoría nueva, y la v3/v4 incorporaron varias. Ahora el modelo elige esa opción y la
 puntuación lo cuenta como desacuerdo. Rehacer el κ exige etiquetar de nuevo, y lo eficiente es
 hacerlo ya con la muestra de la validación formal: 200–300 respuestas, dos codificadores.

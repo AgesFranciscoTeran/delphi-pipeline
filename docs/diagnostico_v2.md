@@ -14,10 +14,10 @@ de índices y sus consecuencias— pasa a ser historia (§5) y anexo (§A), porq
 actual sino el motivo por el que ahora hay un procedimiento de control.*
 
 *Evidencia: corrida completa del 30-08-2026 contra el H200 (`dataset_prueba.xlsx`, 786
-respuestas, 32 preguntas, 4 paneles, 3 rondas), las 44 etiquetas ciegas de Emily,
+respuestas, 32 preguntas, 4 paneles, 3 rondas), las 44 etiquetas ciegas de la experta,
 `model_comparison.csv` con los dos modelos sobre esos mismos ítems, `run_manifest.json` y las
 síntesis de los facilitadores. Todo lo cuantitativo aquí sale de esos archivos. Los juicios sobre
-respuestas individuales son míos y no sustituyen la lectura de Emily.*
+respuestas individuales son míos y no sustituyen la lectura de la experta.*
 
 ---
 
@@ -25,7 +25,7 @@ respuestas individuales son míos y no sustituyen la lectura de Emily.*
 
 **La capa de medición ya es reportable.** La extracción, las métricas de consenso y la
 reproducibilidad se reescribieron y pasaron los cuatro controles independientes de §3.3: acuerdo
-κ 0,72 con la codificación manual de Emily, consistencia interna 100 %, coherencia con las
+κ 0,72 con la codificación manual de la experta, consistencia interna 100 %, coherencia con las
 síntesis escritas por los facilitadores en las 20 preguntas categóricas, y equivalencia entre dos
 modelos de familias distintas. Las cinco conclusiones invertidas del diagnóstico anterior
 desaparecieron y ninguna nueva apareció.
@@ -34,17 +34,17 @@ desaparecieron y ninguna nueva apareció.
 7 de los 8 errores del modelo elegido son exactamente los mismos ítems donde falla el otro modelo. Dos sistemas
 distintos equivocándose en las mismas respuestas no es un problema de modelo: es que esas
 respuestas son ambiguas frente a la taxonomía actual. Los 7 corresponden, uno a uno, a las ocho
-decisiones que Emily tiene pendientes (§6). Ningún cambio de software los mueve.
+decisiones que la experta tiene pendientes (§6). Ningún cambio de software los mueve.
 
 **El título de trabajo apunta a un artículo visual y de redes, y eso cambia prioridades** (§8bis): la red que ese título pide —panelistas, no respuestas— sí se puede construir con lo que hay, y ya se construyó; muestra convergencia en dos de los cuatro paneles y un hallazgo sobre movimiento frente a convergencia. Lo visual, en cambio, está sin hacer.
 
-**Dos capas siguen sin resolver y no dependen de Emily**: los criterios de consenso todavía son
+**Dos capas siguen sin resolver y no dependen de la experta**: los criterios de consenso todavía son
 provisionales, fijados por inspección y no a priori con la literatura Delphi (§7); y la capa de
 argumentos —el "mapa" no supervisado— sigue mal planteada y hay que reconstruirla entera sobre
 una taxonomía de argumentos (§8). Ninguna de las dos bloquea a la otra.
 
 **El plan sigue siendo una v2 dirigida, no un proyecto nuevo.** Se conservó la infraestructura y
-se reescribió lo que medía. La Fase 0 está cerrada; la Fase 1 está bloqueada por Emily; las
+se reescribió lo que medía. La Fase 0 está cerrada; la Fase 1 está bloqueada por la experta; las
 Fases 2 y 3 pueden empezar en paralelo.
 
 ---
@@ -57,7 +57,7 @@ Fases 2 y 3 pueden empezar en paralelo.
 | Extracción LLM | 🔴 inválida | 🟢 | — 0 salidas con formato inválido en 775, 0 inconsistencias letra/texto, caché con clave (id, modelo, hash del prompt), manifiesto por corrida. |
 | Consenso — cómputo | 🔴 no reportable | 🟢 | — entropía por K de la taxonomía, `pd.notna`, n mínimo, un solo denominador, mediana/IQR, unidades resueltas por regla. |
 | Consenso — criterios | 🔴 sin definir | 🟡 provisionales | Fijar umbrales a priori con literatura Delphi (acuerdo + estabilidad entre rondas), y hacer `MIN_N` proporcional al tamaño del panel. **Fase 2.** |
-| Taxonomía | 🟡 revisar con Emily | 🟡 sin cambios | Es ahora el cuello de botella. Ocho decisiones, §6. **Fase 1.** |
+| Taxonomía | 🟡 revisar con la experta | 🟡 sin cambios | Es ahora el cuello de botella. Ocho decisiones, §6. **Fase 1.** |
 | Validación | 🟡 empezada | 🟡 suficiente para decidir, no para publicar | 44 ítems y un solo codificador. Faltan 200–300 ítems y un segundo codificador. **Fase 3.** |
 | Capa de argumentos / red | 🔴 mal planteada | 🔴 sin tocar | Se retiró del pipeline en vez de arreglarse. Hay que rehacerla supervisada sobre taxonomía de argumentos. §8. |
 | Figuras | 🟡 rediseñar | 🟢 las cuatro que quedan | fig1–fig4 rediseñadas; fig5–fig7 retiradas con las capas que las producían. |
@@ -74,16 +74,16 @@ dominante, 1 sin consenso (empate real 4/4 en P4_Q8) y 1 insuficiente (P1_Q3, co
 respuestas clasificables). Cada etiqueta lleva su n y ninguna se emite por debajo del mínimo.
 
 Sobre las 13 preguntas de sí/no/depende hay además una **lectura por postura**, recuperada de los
-documentos "Posturas pregunta por pregunta 2.0" de Emily: esos PDFs traen las opciones anidadas
+documentos "Posturas pregunta por pregunta 2.0" de la experta: esos PDFs traen las opciones anidadas
 —nivel 1 la postura, nivel 2 los calificadores— y `taxonomy.py` las había aplanado en una lista
 única. `stance_map.py` restituye la jerarquía y `stance_view.py` recalcula el consenso a ese
 nivel, sin reextraer nada. Resultado: **8 de 13 con consenso fuerte de postura**, y varios casos
 que a nivel de opción salían "sin consenso" resultan ser acuerdo de postura con desacuerdo de
 matiz. El más claro es P2_Q7 (exámenes escritos en ABP): las 6 respuestas se reparten entre
-calificadores distintos pero las 6 están a favor. El acuerdo con las etiquetas de Emily sube de
+calificadores distintos pero las 6 están a favor. El acuerdo con las etiquetas de la experta sube de
 18/24 a 21/24 al leerlo así.
 
-Esto es la evidencia empírica del punto 1 de la agenda de Emily: la estructura anidada mide mejor
+Esto es la evidencia empírica del punto 1 de la agenda de la experta: la estructura anidada mide mejor
 que la lista plana, y ella ya la tiene escrita.
 
 ### 3.2 Preguntas cuantitativas
@@ -97,7 +97,7 @@ Tres advertencias que hay que mantener a la vista:
 - **El Panel 1 responde estas preguntas de forma narrativa.** De 7 panelistas sólo 4 o 5 dan una
   cifra; el resto contesta con un criterio ("las horas necesarias para cubrir el programa"). Por
   eso P1_Q1 no alcanza el mínimo y P1_Q6 y P1_Q7 quedan justo en el límite (n=5). No es un fallo
-  del análisis sino del instrumento, y es una pregunta para Emily: ¿esas tres preguntas son
+  del análisis sino del instrumento, y es una pregunta para la experta: ¿esas tres preguntas son
   realmente numéricas?
 - **En P3_Q1 y P3_Q6 la unidad la asumimos nosotros**, no está declarada. La "convergencia
   moderada" de P3_Q6 se apoya en ese supuesto: si la unidad fuera otra, el resultado cambia. Es
@@ -118,7 +118,7 @@ resolución determinista de unidades; quedaba desactualizada en cinco de las doc
 Ninguna es concluyente por sí sola. Juntas son la razón por la que §3.1 y §3.2 se pueden
 reportar.
 
-**1. Acuerdo con codificación manual ciega.** Emily etiquetó 44 respuestas sin ver la salida del
+**1. Acuerdo con codificación manual ciega.** La experta etiquetó 44 respuestas sin ver la salida del
 sistema. Sobre **la corrida que produjo los resultados de §3.1 y §3.2**: κ de Cohen = **0,72**
 (IC 95 % bootstrap 0,57–0,84), acuerdo 75 %; 0,69 en preguntas de opción y 0,68 en banda
 numérica. Está en el rango habitual de acuerdo entre codificadores en investigación cualitativa.
@@ -154,7 +154,7 @@ mejor argumento de venta del paper.
 
 ## 4. Decisión de modelo: Gemma
 
-Los dos modelos sobre **los mismos 44 ítems que etiquetó Emily**, mismo prompt, `max_tokens`
+Los dos modelos sobre **los mismos 44 ítems que etiquetó la experta**, mismo prompt, `max_tokens`
 ajustado por modelo.
 
 | | Gemma 12B | DeepSeek-V4-Flash-0731 |
@@ -190,7 +190,7 @@ actual, y no es de software:
 |---|---|---|
 | P1_Q1 "an hour per week" | respuesta en horas a una pregunta en semestres | 5 (unidad de pregunta vs. banda) |
 | P1_Q1 "2do, 3ro, 4to y 5to año" | describe la duración sin dar cifra | 6 (banda sin número) |
-| P1_Q4 "evaluar habilidades pedagógicas" | Emily quiere "con examen", pero de habilidades | 1 (calificadores) |
+| P1_Q4 "evaluar habilidades pedagógicas" | La experta quiere "con examen", pero de habilidades | 1 (calificadores) |
 | P1_Q5 "Yes" vs "Independent from Medicine" | postura vs. calificador | 1 |
 | P2_Q4 "Depends" vs "According to the subject" | opciones casi sinónimas | 1 |
 | P3_Q3 "20 estudiantes rechazados" | sin umbrales de depuración | 3 |
@@ -218,7 +218,7 @@ mano en su momento. Cuatro evidencias independientes convergieron: la última op
 nunca en las preguntas de tres opciones (0 de 111); 7 de los 12 desacuerdos entre modelos eran un
 corrimiento de exactamente −1; una auditoría manual de 36 clasificaciones daba 16 erróneas y 15
 de ellas explicadas por el corrimiento; y 6 de los 12 errores de Gemma contra las etiquetas de
-Emily eran exactamente su opción leída desde cero.
+la experta eran exactamente su opción leída desde cero.
 
 **El arreglo.** Se dejó de pedir números: las opciones se identifican por letra y el modelo
 devuelve además el texto de la opción, que se verifica contra la lista. Si no encaja ninguna,
@@ -255,7 +255,7 @@ puede resolver con una regla determinista no se le pide al modelo.**
 
 ---
 
-## 6. Abierto — taxonomía (bloquea la Fase 1; depende de Emily)
+## 6. Abierto — taxonomía (bloquea la Fase 1; depende de la experta)
 
 Ocho decisiones. Ninguna requiere saber programación; todas son sobre cómo debe estar definida la
 taxonomía. El detalle con evidencia está en `claude/agenda-emily-fase1.md` y presentado para ella
@@ -271,17 +271,17 @@ en el sitio de resultados. Resumen:
    20 %, 15 %, "menos del 10 %", "20 estudiantes" y tres personas que dicen que no debe haber
    porcentaje fijo — categoría que no existe y es la respuesta más frecuente.
 4. **P4_Q5: opción "mixto".** Dos panelistas proponen letras los primeros años y
-   aprobado/reprobado los últimos; Emily lo etiquetó como categoría nueva.
+   aprobado/reprobado los últimos; la experta lo etiquetó como categoría nueva.
 5. **Unidades y bordes de banda.** Bandas con huecos, bandas de admisión degeneradas, y P3_Q1 y
    P3_Q6 con unidad asumida por nosotros, no declarada por ella.
-6. **¿Puede asignarse banda sin número?** Emily lo hace ("restringir las prácticas a internos" →
+6. **¿Puede asignarse banda sin número?** La experta lo hace ("restringir las prácticas a internos" →
    Mínima); el modelo lo tiene prohibido. Son 3 de los 9 desacuerdos restantes.
 7. **Panel 1: ¿son preguntas numéricas?** §3.2.
 8. **Taxonomía de argumentos.** Es la entrada de §8 y la de más trabajo; conviene empezarla ya
    aunque las otras siete se cierren antes.
 
 **Versiones.** Los PDFs 2.0 coinciden con lo codificado, pero la hoja de validación muestra que
-el documento de trabajo de Emily ya fue más allá: para P1_Q3 usó una lista nueva y menciona "otra
+el documento de trabajo de la experta ya fue más allá: para P1_Q3 usó una lista nueva y menciona "otra
 mejor clasificación" para P3_Q3. Falta pedirle esos cambios; el resto está sincronizado.
 
 ---
@@ -317,9 +317,9 @@ monótono, así que "máxima modularidad con grafo conexo" elegía el k más peq
 Las tres figuras que salían de ahí se retiraron con ella.
 
 Lo que hay que construir en su lugar: una **taxonomía de argumentos** —las razones que dan los
-panelistas, no las posturas— definida con Emily, y clasificación supervisada contra ella, igual
+panelistas, no las posturas— definida con la experta, y clasificación supervisada contra ella, igual
 que la capa de opciones. El clustering *dentro de cada pregunta* con etiquetas del LLM sirve como
-propuesta inductiva para construir ese codebook, es decir como herramienta de trabajo de Emily, no
+propuesta inductiva para construir ese codebook, es decir como herramienta de trabajo de la experta, no
 como resultado publicable.
 
 Es el punto 8 de la agenda y el que más calendario consume. Conviene arrancarlo antes de que se
@@ -383,12 +383,12 @@ pruebas del método, eutanasia como la aplicación ciudadana** — que es lo que
 y ahora además es lo que el título exige.
 
 **Consecuencia sobre las prioridades de §7 y §8.** La capa de argumentos (§8) sigue siendo el
-trabajo más grande y sigue dependiendo de Emily, pero **ya no bloquea la parte de red del
+trabajo más grande y sigue dependiendo de la experta, pero **ya no bloquea la parte de red del
 artículo**: hay una red publicable sin ella. Eso cambia el orden: las figuras de evolución y la
 red de panelistas pueden hacerse ahora, en paralelo con la Fase 1, en vez de esperar a que se
 cierre la taxonomía de argumentos.
 
-**Menú de análisis propuesto** (presentado a Emily y Jonathan en la sección 4 del sitio, porque
+**Menú de análisis propuesto** (presentado a la experta y al responsable del estudio en la sección 4 del sitio, porque
 lo que pidieron fue ideas):
 
 | Análisis | Estado |
@@ -430,7 +430,7 @@ respuestas eso son ~15 minutos por pasada, lo que hace barato reprocesar el conj
 vez que cambie la taxonomía — que es justo lo que va a pasar varias veces en la Fase 1. La
 restricción real del conjunto de eutanasia no es cómputo sino manejo de datos sensibles: todo
 tiene que quedarse en infraestructura institucional, cosa que ya se cumple, pero conviene
-confirmarla formalmente con Jonathan antes de empezar y no después.
+confirmarla formalmente con el responsable del estudio antes de empezar y no después.
 
 ---
 
@@ -472,7 +472,7 @@ dejaría a P4_Q2 con n=2 y a la mitad de las preguntas bajo el mínimo.
 
 1. **Los resultados numéricos no son reportables** hasta cerrar el punto 5 de la agenda. Los
    categóricos y los de postura sí: son estables entre corridas y están validados.
-2. **El punto 5 sube a prioridad máxima** entre las ocho decisiones de Emily. Deja de ser «hacer
+2. **El punto 5 sube a prioridad máxima** entre las ocho decisiones de la experta. Deja de ser «hacer
    los bordes de banda contiguos» y pasa a ser la causa de que un tercio de las preguntas
    numéricas cambie de conclusión según la corrida.
 3. **Para el paper**, esto es un resultado metodológico, no sólo una limitación: en codificación
@@ -507,7 +507,7 @@ resultados sustantivos: no existe «el panel».
 
 **Lo que sobrevive intacto.** Las redes de acuerdo son intra-panel por construcción; los
 aluviales son de una pregunta de un panel; cada fila de las tablas es autocontenida; y la
-validación contra Emily mide la precisión del método, no compara paneles.
+validación contra la experta mide la precisión del método, no compara paneles.
 
 **Consecuencia para la Fase 3, y no es menor.** Si cada panel es un artículo, la fiabilidad hay
 que reportarla por panel. Los 44 ítems etiquetados repartidos entre cuatro paneles son unos
@@ -526,7 +526,7 @@ transversal.
 | Fase | Estado | Contenido | Criterio de salida |
 |---|---|---|---|
 | **0 — Integridad** | ✅ **Cerrada** (30-08) | Extracción, métricas, unidades, reproducibilidad. | Cumplido: 20/20 veredictos coherentes y 0 invertidos (meta ≥16); κ nominal 0,69 (meta ≥0,65); test-retest 100 % (meta ≥95 %). |
-| **1 — Taxonomía v2** | 🔒 Bloqueada por Emily | Las ocho decisiones de §6 + taxonomía de argumentos (§8). | Taxonomía v2 firmada; sin clasificar residual < 10 % y explicado. |
+| **1 — Taxonomía v2** | 🔒 Bloqueada por la experta | Las ocho decisiones de §6 + taxonomía de argumentos (§8). | Taxonomía v2 firmada; sin clasificar residual < 10 % y explicado. |
 | **2 — Criterios y figuras** | Puede empezar ya | §7. Umbrales a priori con literatura Delphi, `MIN_N` proporcional, figuras finales. | Criterios fijados y escritos **antes** de mirar resultados; ninguna etiqueta por debajo del n mínimo. |
 | **3 — Validación formal** | Depende de un 2.º codificador | 200–300 respuestas estratificadas, dos codificadores ciegos, acuerdo humano–humano como techo, validación agregada además de por ítem. | κ LLM–humano dentro del intervalo humano–humano; veredictos de consenso idénticos en ≥90 % de preguntas-ronda. |
 | ~~**4 — Conjunto real**~~ | Fuera de este proyecto (27-09) | ~~Eutanasia, ~22 000 respuestas.~~ | Pasa a un proyecto aparte. |
@@ -593,7 +593,7 @@ Se listan para que quede el registro de qué se arregló y no haya que volver a 
 ```
 v2/
   config.py              parámetros y criterios (los de consenso, provisionales — §7)
-  taxonomy.py            taxonomía de Emily + unidades por pregunta + hash
+  taxonomy.py            taxonomía de la experta + unidades por pregunta + hash
   preprocess.py          limpieza; 775 de 786 respuestas válidas
   classify_questions.py  tipo de pregunta (nominal / binary / quantitative / hybrid)
   extract_arguments.py   extracción por letras + NONE, caché, concurrencia, manifiesto
@@ -608,7 +608,7 @@ v2/
   RUNBOOK_FASE0.md       procedimiento de corrida
 ```
 
-El sitio de resultados para Emily y Jonathan se genera con `site/build.py`.
+El sitio de resultados para la experta y el responsable del estudio se genera con `site/build.py`.
 
 *Fuera del pipeline:* `network.py` (v1) queda archivado como evidencia del diagnóstico; no se
 migró y no debe volver tal como está (§8).

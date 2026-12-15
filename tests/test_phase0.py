@@ -94,7 +94,7 @@ def test_unit_vocab_and_conversion():
     v, st = cm.to_question_unit(20, "hours/week", "hours/week")
     assert v == 20 and st == "same"
     v, st = cm.to_question_unit(30, "hours/module", "hours/week")
-    assert v == 7.5 and st == "converted"       # Emily: un módulo ≈ 1 mes ≈ 4 semanas
+    assert v == 7.5 and st == "converted"       # la experta: un módulo ≈ 1 mes ≈ 4 semanas
     v, st = cm.to_question_unit(2, "semesters", "hours/week")
     assert v is None and st == "other"          # sin conversión definida: no entra al consenso
 
@@ -110,7 +110,7 @@ def test_quantitative_prompt_forbids_unit_conversion():
 def test_postprocess_categorical_and_quantitative():
     tax = get_taxonomy(2, 4)
     # La letra se busca por posición, no se fija a mano: el orden de las opciones lo decide
-    # el documento de Emily y cambia con cada versión suya.
+    # el documento de la experta y cambia con cada versión suya.
     i = tax["options"].index("No")
     letra = ea.LETTERS[i]
     out = ea.postprocess({"option_letter": letra, "option_text": "No",
@@ -228,7 +228,7 @@ def test_tie_is_not_a_dominant_option():
 
 
 def test_parse_band_range_admits_the_equal_operators():
-    """Regresión: la v2 de Emily usa >= y <=, que la versión anterior no parseaba.
+    """Regresión: la v2 de la experta usa >= y <=, que la versión anterior no parseaba.
 
     El fallo era mudo — la banda no parseada se descartaba y sus valores caían en la vecina
     por el criterio de borde más cercano — así que vale la pena fijarlo aquí.
@@ -248,7 +248,7 @@ def test_parse_band_range_admits_the_equal_operators():
 
 def test_derive_band_from_converted_value():
     b = get_taxonomy(1, 6)["bands"]          # acordadas: <=2 / >2 y <=5 / >5 (por semana)
-    assert cm.derive_band(7.5, b) == "Intensive"        # "30 h/módulo" -> 7.5 h/semana (Emily: Intensive)
+    assert cm.derive_band(7.5, b) == "Intensive"        # "30 h/módulo" -> 7.5 h/semana (la experta: Intensive)
     b7 = get_taxonomy(1, 7)["bands"]         # acordadas: <=5 / >5 y <=8 / >8
     assert cm.derive_band(4, b7) == "Minimal"
     assert cm.derive_band(5.5, b7) == "Moderate" and cm.derive_band.last_gap is False
@@ -331,6 +331,19 @@ def test_unit_from_raw_keeps_non_time_answers_out():
     assert cm.unit_from_raw("20 cardiovascular patients", "other")[0] == "other"
 
 
+def test_counts_of_something_else_are_never_assumed_to_be_hours():
+    # v5: el modelo mandó "10 patients per week" a "count" y entró como 10 horas en P1_Q6
+    for unidad in ("count", "none", "", None):
+        u, src = cm.unit_from_raw("10 patients per week", unidad)
+        assert src == "other_noun"
+        assert cm.to_question_unit(10.0, u, "hours/week") == (None, "other")
+        u, _ = cm.unit_from_raw("50 students", unidad)
+        assert cm.to_question_unit(50.0, u, "students") == (50.0, "same")
+        assert cm.to_question_unit(50.0, u, "hours/week") == (None, "other")
+    # un número pelado sigue tomando la unidad de la pregunta
+    assert cm.to_question_unit(50.0, cm.unit_from_raw("50", "count")[0], "students") == (50.0, "assumed")
+
+
 def test_hours_without_period_only_counts_for_hour_questions():
     u, _ = cm.unit_from_raw("5 hours", "other")
     assert u == cm.UNIT_HOURS_ANY
@@ -369,7 +382,7 @@ def test_max_tokens_is_per_call_not_global():
 
 def test_taxonomy_is_in_sync_with_emilys_document():
     """taxonomy.py y stance_map.py se generan con tools/build_taxonomy.py desde el JSON del
-    documento de Emily. Si alguien los edita a mano, la próxima regeneración se lo lleva por
+    documento de la experta. Si alguien los edita a mano, la próxima regeneración se lo lleva por
     delante en silencio. Este test regenera en un directorio aparte y compara."""
     import subprocess, shutil, tempfile, pathlib
     raiz = pathlib.Path(__file__).resolve().parent.parent
@@ -387,7 +400,7 @@ def test_taxonomy_is_in_sync_with_emilys_document():
             actual = (raiz / "pipeline" / nombre).read_text(encoding="utf-8")
             assert generado == actual, (
                 "%s no coincide con lo que genera tools/build_taxonomy.py. "
-                "Edita el documento de Emily y regenera; no edites el .py a mano." % nombre)
+                "Edita el documento de la experta y regenera; no edites el .py a mano." % nombre)
 
 
 def test_generated_stance_map_keeps_its_public_interface():
@@ -625,7 +638,7 @@ def test_call_llm_manda_el_esquema_cuando_el_guiado_esta_activo():
     assert "chat_template_kwargs" not in extra      # medido: con GLM empeora
 
 
-# ── «Does not answer the question» (v4 de Emily, 27-09-2026) ─────────────────
+# ── «Does not answer the question» (v4 de la experta, 27-09-2026) ─────────────────
 
 def _aplanar(ejes):
     import importlib.util, pathlib
@@ -919,3 +932,20 @@ def test_quien_solo_habla_de_otro_eje_no_cuenta_en_el_principal():
     r = cm.categorical_consensus(df).iloc[0]
     assert r["n_otro_eje"] == 3 and r["n_off_topic"] == 1
     assert r["n_responses"] == 5 and r["pct_unclassified"] == 0
+
+
+def test_coder_sheet_accepts_bare_letters(tmp_path):
+    # El segundo codificador escribio solo la letra; debe leerse igual que la opcion completa.
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+    import pandas as pd
+    from taxonomy import EMILY_TAXONOMY
+    from validacion_emily import leer_experta
+    ops = EMILY_TAXONOMY["P1_Q4"]["options"]
+    celda = "\n".join(f"{chr(65 + i)}. {o}" for i, o in enumerate(ops))
+    filas = [{"response_id": f"Pan1_R1_Q4_IND_P10{i}", "question_type": "nominal", "options": celda,
+              "human_label": lab, "notes": None} for i, lab in enumerate(["B", "b", f"B. {ops[1]}", "NA", "Z"])]
+    hoja = tmp_path / "hoja.xlsx"
+    pd.DataFrame(filas).to_excel(hoja, index=False)
+    g, avisos = leer_experta(hoja, adjudicar=False)
+    assert list(g.gold[:3]) == [ops[1]] * 3
+    assert g.gold[3:].isna().all() and len(avisos) == 1

@@ -1,12 +1,12 @@
 """
-Taxonomía de argumentos — definida por Emily (experta de dominio).
+Taxonomía de argumentos — definida por la experta de dominio.
 
 El porqué de cada respuesta, no el qué: nueve perfiles de razonamiento sobre la formación
 médica. Se aplican a todas las preguntas del estudio (no hay una lista por pregunta) y cada
 respuesta se clasifica en UNO, o en «Sin argumento» si no da una razón.
 
-Fuente: lista «Base de datos actual» que Emily envió a Pancho; adoptada como taxonomía de
-argumentos el 16-10-2026. TEXTO LITERAL de Emily: nombres, descripciones y ejemplos tal cual,
+Fuente: lista «Base de datos actual» que envió la experta; adoptada como taxonomía de
+argumentos el 16-10-2026. TEXTO LITERAL de la experta: nombres, descripciones y ejemplos tal cual,
 con una sola corrección de errata («Defensores e estructura tradicional» -> «de»). No se
 retoca la redacción: la taxonomía es suya.
 """

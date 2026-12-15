@@ -6,8 +6,9 @@ Analysis of Delphi Studies*. Numbers come from `tools/senales.py` and `tools/fig
 (expert sheet returned on 3 December 2026); the design and every amendment are dated in
 `docs/experimento_senales.md`. The calibration experiment comes from `tools/calibracion.py`
 (run `Resultados_v5`, design and log in `docs/experimento_calibracion.md`). Two expert labels
-were adjudicated (`docs/adjudicaciones.csv`) and every figure below uses them. Text marked
-**[PENDING]** waits for the second coder.
+were adjudicated (`docs/adjudicaciones.csv`) and every figure below uses them. On 14 December a
+unit rule was corrected (see *Outcomes*) and every figure was recomputed. Agreement
+between the two human coders comes from `tools/acuerdo_codificadores.py`.
 
 ---
 
@@ -46,7 +47,9 @@ server returned NaN; a fixed rule retried content-preserving variants, which rec
 1. **Run-to-run instability** (available without human labels): the main-axis label differs
    among four runs of the identical prompt — the three production runs and a fourth run that
    also requested log-probabilities. For numeric questions the label is the band derived by code
-   from the extracted number, the same band used to compute consensus.
+   from the extracted number, the same band used to compute consensus. A number that counts
+   something else (*"10 patients per week"* in a question about hours) gets no band; until 14
+   December the rule missed some of these and took the number as hours.
 2. **Deviation from the vote**: the fourth run disagrees with the majority of the other three.
 3. **Error against the expert**: the voted label differs from the label assigned by an expert
    coder, the medical-education researcher who wrote the taxonomy. The sample has 244 responses,
@@ -90,7 +93,9 @@ After the expert's sheet was returned we asked whether a small expert-coded samp
 calibrate the prompt, so that a person codes a few responses per question and the model codes
 the rest. The design was fixed in writing on 4 December 2026, before any calibrated run. The
 expert's round-1 responses (96, three per question) were the development set; rounds 2 and 3
-(146) were the test set, scored once with frozen configurations. The calibrated prompt adds,
+(146) were the test set, scored with the configuration already frozen. After scoring, the
+adjudication of a round-1 label (P3_Q1) changed one worked example, and that question was
+extracted again; we report both figures. The calibrated prompt adds,
 for each question, the expert's round-1 labels as worked examples (leaving out the response
 being classified in development) and one written rule: when a question asks for a weekly
 amount and the response gives an amount per day or per session and the number of days, report
@@ -105,9 +110,9 @@ change the difference between the two prompts.
 
 ## Results
 
-Of 775 valid responses, 39 (5.0%) changed label across the four runs and 21 (2.7%) were labeled
+Of 775 valid responses, 38 (4.9%) changed label across the four runs and 21 (2.7%) were labeled
 by the fourth run differently from the majority of the other three. The unstable responses were
-of two kinds. Ten were numeric answers whose period was ambiguous (*"4 hours into two days"*,
+of two kinds. Nine were numeric answers whose period was ambiguous (*"4 hours into two days"*,
 *"an hour and a half, three days a week"*), read as hours per session in some runs and per
 week in others. Twenty-nine were categorical; in 17 of them the runs disagreed only on the
 qualifier within the same stance (*No* vs *No, subjective…*), which does not affect consensus,
@@ -116,17 +121,17 @@ questions without a yes/no stance.
 
 No signal computed from a single run identified unstable responses well (Figure X, panel A).
 Code rules performed best (AUC 0.67, 95% CI 0.59–0.75): reviewing the 20% of responses they
-ranked most suspicious found 56% of unstable ones (panel B). Combining all signals did not
-improve on them (AUC 0.67, 0.57–0.76; 36% found at 20%). Atomic features (0.57, 0.52–0.64) and
+ranked most suspicious found 55% of unstable ones (panel B). Combining all signals did not
+improve on them (AUC 0.66, 0.56–0.75; 39% found at 20%). Atomic features (0.58, 0.52–0.64) and
 verified quotation (0.56, 0.50–0.62) were weakly informative. Embeddings, restricted to
 categorical questions, reached 0.61 with a confidence interval that included chance
-(0.49–0.72). Token probabilities did not discriminate (0.46, 0.37–0.55): after reasoning, the
+(0.49–0.72). Token probabilities did not discriminate (0.47, 0.38–0.55): after reasoning, the
 model was near-certain of every label — the log-probability margin never fell below 8 (median
 13.2), including on responses whose label changed in other runs.
 
 Two alarms are notable because they explain themselves. In 36 responses the model, shown its
 own label, quoted nothing from the text that supported it; 5 of these were unstable (14%,
-almost three times the base rate). Atomic features contradicted the label in 53 responses, 8 of
+almost three times the base rate). Atomic features contradicted the label in 52 responses, 8 of
 them unstable (15%).
 
 **Agreement with the expert.** With the uncalibrated prompt, the voted label matched the
@@ -136,8 +141,33 @@ The tolerant reading added little (79.8%). On the 80 responses to yes/no questio
 agreed in 93.8%. Single runs agreed with the expert as often as the vote (78.1% to 79.3%). On
 secondary axes (for example,
 *what the amount should depend on*), the two agreed in 85.1% of 154 responses, but only in 55.8%
-of the 52 where at least one of them saw the axis addressed. **[PENDING]** Agreement between two
-human coders, as the ceiling.
+of the 52 where at least one of them saw the axis addressed.
+
+**Two human coders.** A second person coded the same sample blind. The three pairs are compared on
+the 215 responses labelled by both people, with the original labels (the adjudications only
+touched the expert's sheet).
+
+| Pair | Agreement [95 % CI] | κ [95 % CI] |
+|---|---|---|
+| Expert – second coder | 69.8 % [63.7; 76.3] | 0.68 [0.61; 0.74] |
+| Model, uncalibrated – expert | 80.0 % [74.4; 85.1] | 0.79 [0.73; 0.84] |
+| Model, uncalibrated – second coder | 69.3 % [63.3; 75.3] | 0.67 [0.61; 0.74] |
+| Model, calibrated – expert | 81.9 % [76.3; 87.0] | 0.81 [0.75; 0.86] |
+| Model, calibrated – second coder | 72.1 % [66.0; 78.1] | 0.70 [0.64; 0.77] |
+
+The second coder agreed with the model about as often as with the expert: the paired difference was
+−0.5 points [−5.6; +4.7] without calibration and +2.3 [−2.3; +7.0] with it. On the 150 responses
+where the two people agreed, the calibrated model gave the same label in 139 (92.7 %); on the 65
+where they differed, it sided with the expert in 37, with the second coder in 16 and with neither
+in 12. Of those 65, 29 have a yes/no stance from both people, and in 23 the stance is the same: they
+differ in the qualifier ("Yes" against "Yes, only in basic sciences"). Stance agreement between the
+two people was 91.9 % (74 responses).
+
+The second coder wrote NA on the main axis of 39 responses, where the instructions asked for NONE or
+for off-topic; one further cell was unreadable. The 29 responses left without any label from them are
+excluded. Reading those blanks as "no option fits" (244 responses) gives 62.3 % between the two people,
+80.3 % between the calibrated model and the expert, and 67.2 % between it and the second coder, so
+the order of the three pairs does not depend on that choice.
 
 Of the 52 disagreements, 24 were another option of the same question, 8 another band, 10
 numeric responses the model left unclassified and the expert placed in a band, 9 involved a
@@ -147,9 +177,9 @@ repeating the run does not reveal them. In numeric questions the period was agai
 source (*"4 hours 3 days a week"* read as four hours a week).
 
 **Signals against expert error** (Figure Y). Single-run signals ranked errors above chance, but
-none was strong. The combined score, fitted to instability and never to error, reached AUC 0.63
-(0.54–0.72) and found 35% of errors after reviewing 20% of responses. Code rules reached 0.61
-(0.53–0.69; 33%) and atomic features 0.58 (0.53–0.64; 35%). Embeddings, on categorical
+none was strong. The combined score, fitted to instability and never to error, reached AUC 0.62
+(0.53–0.71) and found 33% of errors after reviewing 20% of responses. Code rules reached 0.62
+(0.54–0.69; 35%) and atomic features 0.57 (0.52–0.63; 33%). Embeddings, on categorical
 questions only, were the highest (0.67, 0.55–0.78; 38%), with a wide interval. Run-to-run
 instability, which needs four runs, did no better (0.58, 0.53–0.63). Unstable responses were
 usually wrong (9 of 12, against 18.7% of stable ones), but they held only 9 of the 52 errors.
@@ -157,14 +187,15 @@ Token probabilities pointed the wrong way (0.31, 0.23–0.39): the model was, if
 confident on labels the expert rejected. Length was uninformative (0.43, 0.34–0.52).
 
 The alarms that explain themselves were precise but sparse. An empty verified quotation flagged
-12 responses, 6 of them errors; a contradiction of atomic features, 20 (11 errors); a number
-with no band, 8 (6 errors). Together they flagged 31 responses (12.8%), and 15 of them were
+12 responses, 6 of them errors; a contradiction of atomic features, 19 (10 errors); a number
+with no band, 9 (7 errors). Together they flagged 31 responses (12.8%), and 15 of them were
 errors: about half of what they flag is wrong, more than twice the base rate (21.5%). Still, they
 found only 29% of the errors.
 
 **Calibration** (Table Z). On the test rounds the calibrated prompt agreed with the expert in
 82.9% of 146 responses, against 78.8% without calibration: +4.1 points (95% CI 0.0 to +8.2;
-8 responses corrected, 2 broken; McNemar p = 0.11). Without the five near-duplicates the figures
+8 responses corrected, 2 broken; McNemar p = 0.11). With the configuration as frozen, before the
+corrected example, it was 82.2%: +3.4 points (−0.7 to +8.2; p = 0.23). Without the five near-duplicates the figures
 were 82.5% and 78.3%. The gain came from numeric questions (74.5% → 80.9%; n = 47) more than
 from categorical ones (80.8% → 83.8%; n = 99), and from round 2 (67.6% → 75.7%) rather than
 round 3 (90.3% in both). Most of the numeric gain is the weekly-total rule (*"two days a week of
@@ -174,9 +205,10 @@ of tuning on the development set. Agreement grew with the number of examples per
 77–79% with none, 79.5% with one, 80.1% with two and 80–82% with three (single runs, before
 the adjudication).
 
-Applied to all 775 responses, the calibrated prompt kept the vote as stable as before (95.3%
-of labels unanimous across three runs, none without a majority) and changed the conclusion of
-6 of 32 questions; 16 questions reached consensus instead of 14. Over the full expert sample it
+Applied to all 775 responses, the calibrated prompt kept the vote as stable as before (96.4%
+of responses with the same label in all three runs, 95.9% without calibration; none without a
+majority) and changed the conclusion of 5 of 32 questions; 15 questions reached consensus
+instead of 14. Over the full expert sample it
 agreed in 81.0% (κ 0.80, 0.75–0.85; categorical 82.7%, numeric 78.3%), and 40 of its 46
 disagreements were again identical in every run. Calibration also carries the coder's own
 readings. One development example was a *"Yes, participation must be part of the evaluation.
@@ -188,6 +220,10 @@ question went from a tie to 62% against.
 
 ## Discussion points
 
+- Agreement with the expert above the agreement between two people does not mean the model codes
+  better than a person. The model receives the expert's taxonomy and, once calibrated, her worked
+  examples, so it follows her reading. The fairer test is the second coder, whose labels it never
+  saw: they agree with the model as often as with the expert.
 - Repetition buys reproducibility, not accuracy. Voting over runs makes the reported labels,
   and therefore the consensus, stable from one execution to the next, and no single-run signal
   predicts instability well enough to replace it. Against the expert, however, the vote was no
@@ -212,8 +248,8 @@ question went from a tie to 62% against.
   readings another coder might dispute; it does not make the model more correct in any wider
   sense. The examples should be chosen and checked by a second person.
 - Part of what looked like model error was the instrument again: a question that asked for
-  hours per week while its bands, and most answers, were per day. The expert herself read one
-  daily answer against the weekly wording.
+  hours per week while its bands, and most answers, were per day. The expert herself read two
+  daily answers against the weekly wording.
 - Auditability rests on three verifiable elements, not on the model's reasoning: each label with
   a quotation checked by code, a measured rule that decides what is reviewed, and a person who
   reviews those cases.
@@ -224,7 +260,7 @@ question went from a tie to 62% against.
 signal for predicting run-to-run instability, with 95% bootstrap confidence intervals; the
 dashed line marks chance. (B) Effort–detection curves for the three best signals: share of
 unstable responses found as a function of the share reviewed, most suspicious first; dots mark
-20% reviewed. n = 775 responses, 39 unstable across four runs. *Embeddings: categorical
+20% reviewed. n = 775 responses, 38 unstable across four runs. *Embeddings: categorical
 questions only (n = 437).
 
 ![Figure X](fig_senales.png)
@@ -240,7 +276,8 @@ runs; shown for reference.
 
 **Table Z.** Agreement with the expert before and after calibration (majority vote of three
 runs). Development: round 1, the expert's examples, each response classified without its own
-example. Test: rounds 2 and 3, scored once. Difference: paired bootstrap 95% CI.
+example. Test: rounds 2 and 3. The calibrated row is the
+production run, after correcting one example (82.2% before). Difference: paired bootstrap 95% CI.
 
 | Prompt | Development (n = 96) | Test (n = 146) | Test, numeric (n = 47) | Test, categorical (n = 99) | Difference in test | McNemar p |
 |---|---|---|---|---|---|---|

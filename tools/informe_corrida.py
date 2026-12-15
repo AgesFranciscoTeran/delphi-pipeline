@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Resumen de una corrida para decidir qué pedirle a Emily.
+"""Resumen de una corrida para decidir qué pedirle a la experta.
 
     python3 tools/informe_corrida.py
     DELPHI_RESULTADOS=/ruta/otra python3 tools/informe_corrida.py

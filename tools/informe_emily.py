@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Genera el documento para Emily: qué preguntas hay que arreglar y con qué evidencia.
+"""Genera el documento para la experta: qué preguntas hay que arreglar y con qué evidencia.
 
     python3 tools/informe_emily.py Resultados_k1 ... Resultados_k5 --salida docs/para-emily.md
 
@@ -10,7 +10,7 @@ Dos señales, no una
 
 **Inestable** — el mismo texto recibe distinta etiqueta en distintas corridas. No es que falte
 una opción: es que dos opciones no se distinguen lo suficiente como para que la elección sea
-determinista. Emily puede arreglarlo redactándolas mejor o fusionándolas.
+determinista. La experta puede arreglarlo redactándolas mejor o fusionándolas.
 
 La segunda señal aparece sólo al correr k veces y comparar; antes era invisible porque una sola
 corrida siempre parece segura de sí misma. Detecta un problema distinto y a veces en preguntas
@@ -84,7 +84,7 @@ def analizar(corridas):
     for rid, votos in filas.items():
         f = base.loc[rid]
         if f.get("question_type") not in ("nominal", "binary"):
-            continue                      # el informe para Emily es de opciones, no de cifras
+            continue                      # el informe para la experta es de opciones, no de cifras
         q = por_pregunta[f["qid"]]
         q["n"] += 1
         cuenta = collections.Counter(votos)

@@ -6,7 +6,7 @@
 
 Por qué existe
 --------------
-El informe resumido decía "P3_Q4 tiene 4 respuestas inestables" y Emily contestó, con razón,
+El informe resumido decía "P3_Q4 tiene 4 respuestas inestables" y la experta contestó, con razón,
 que así no puede hacer nada: no sabe cuál es la respuesta ni entre qué opciones dudó el sistema.
 
 Y además señaló un error nuestro. En P3_Q4 una respuesta puede pertenecer a «Yes» Y a «Yes,
@@ -29,7 +29,7 @@ Por eso la inestabilidad se parte en cuatro clases, que piden cosas distintas:
   ENTRE HERMANAS    «Balanced» ⇄ «Based on student need»
                     Dos opciones del mismo nivel que no se distinguen. Redactar o fusionar.
 
-La postura sale de pipeline/stance_map.py, que es el árbol del documento de Emily ya codificado.
+La postura sale de pipeline/stance_map.py, que es el árbol del documento de la experta ya codificado.
 Donde una pregunta no tiene postura (elección entre alternativas, no sí/no), toda duda entre
 opciones cuenta como ENTRE HERMANAS.
 """
@@ -125,7 +125,7 @@ def main():
     L.append("# Las respuestas donde el sistema dudó\n")
     L.append(f"*{len(casos)} respuestas, de {k} corridas del pipeline — "
              f"{pd.Timestamp.now():%d-%m-%Y}*\n")
-    L.append("Emily: tenías razón. Lo que el informe anterior llamaba «inestable» mezclaba "
+    L.append("Lo que el informe anterior llamaba «inestable» mezclaba "
              "cuatro cosas distintas, y una de ellas **no es un problema de la taxonomía sino "
              "nuestro**. Aquí va separado, y con la respuesta concreta en cada caso.\n")
     L.append("| Clase | Cuántas | Qué significa | Quién lo arregla |")
@@ -135,9 +135,9 @@ def main():
     L.append(f"| Distinta postura | {por_clase['distinta postura']} | «Sí» ⇄ «No» — cambia el "
              "sentido de la respuesta | mirar una por una |")
     L.append(f"| Contra ninguna | {por_clase['contra ninguna']} | la opción encaja a medias | "
-             "Emily: ampliar o partir |")
+             "La experta: ampliar o partir |")
     L.append(f"| Entre hermanas | {por_clase['entre hermanas']} | dos opciones del mismo nivel "
-             "que no se distinguen | Emily: redactar o fusionar |")
+             "que no se distinguen | La experta: redactar o fusionar |")
     L.append("")
     L.append("**Lo de «misma postura» no lo tenés que tocar.** Es exactamente lo que dijiste de "
              "P3_Q4: una respuesta pertenece a «Sí» y a «Sí, sólo con tutores entrenados» a la "

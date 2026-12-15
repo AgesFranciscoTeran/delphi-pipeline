@@ -1,7 +1,7 @@
 """
 Mapa opción -> (postura, calificador).
 
-GENERADO por tools/build_taxonomy.py desde la anidación del documento de Emily.
+GENERADO por tools/build_taxonomy.py desde la anidación del documento de la experta.
 NO EDITAR A MANO.
 
 Antes esto era una transcripción manual: el documento anidaba las opciones bajo la postura,

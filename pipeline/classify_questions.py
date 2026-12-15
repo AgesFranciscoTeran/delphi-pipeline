@@ -13,7 +13,7 @@ def get_unique_questions(ind):
 
 
 def main():
-    print("\n═══ QUESTION TYPES (from Emily's taxonomy) ═══════════\n")
+    print("\n═══ QUESTION TYPES (from the expert's taxonomy) ═══════════\n")
 
     ind_path = os.path.join(OUTPUT_DIR, "01_individual_clean.csv")
     if not os.path.exists(ind_path):
@@ -50,7 +50,7 @@ def main():
     if missing:
         print(f"\n⚠ Questions in data NOT found in taxonomy: {missing}")
     else:
-        print("\n✓ All questions matched to Emily's taxonomy")
+        print("\n✓ All questions matched to the expert's taxonomy")
     print(f"\nSaved: {out_path}\n")
     return df
 

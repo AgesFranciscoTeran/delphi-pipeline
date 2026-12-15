@@ -153,6 +153,11 @@ def leer_experta(path, adjudicar=True):
             if s.upper() in ("FUERA", "OFF", "OFF-TOPIC"):
                 gold["principal"] = OFF_TOPIC_LABEL
                 continue
+            if re.fullmatch(r"[A-Za-z]", s):
+                # sólo la letra: es la opción de ESA columna de la hoja, en el orden que se vio
+                opts, i = opciones_hoja(r.get(col_opt)), ord(s.upper()) - ord("A")
+                if i < len(opts):
+                    s = f"{s.upper()}. {opts[i]}"
             m = re.match(r"^([A-Z])\.\s*(.+)$", s)
             u = ubicar(m.group(2) if m else s, tax)
             if not u and m:

@@ -14,7 +14,7 @@ No es *fine-tuning*: el modelo no cambia. Cambia el prompt, que queda escrito y 
 
 ## Datos
 
-La hoja ciega de Emily (`datos/validacion_v4_Emily.xlsx`, 242 respuestas con etiqueta) se divide
+La hoja ciega de la experta (`datos/validacion_v4_Emily.xlsx`, 242 respuestas con etiqueta) se divide
 por ronda, sin elegir nada a mano:
 
 | Parte | Rondas | Respuestas | Uso |
@@ -46,7 +46,7 @@ Tres piezas, que se añaden en este orden y se miden por separado:
 | Config. | Contenido |
 |---|---|
 | **B0** | prompt actual (`PROMPT_VERSION` v2.0), sin cambios: el punto de partida |
-| **C1** | B0 + **ejemplos de la experta**: las respuestas de desarrollo de esa misma pregunta, con la etiqueta de Emily en cada eje. Texto literal de la respuesta, etiqueta por letra y texto |
+| **C1** | B0 + **ejemplos de la experta**: las respuestas de desarrollo de esa misma pregunta, con su etiqueta en cada eje. Texto literal de la respuesta, etiqueta por letra y texto |
 | **C2** | C1 + **reglas de decisión** generales, escritas a partir de los errores de desarrollo (por ejemplo: cómo tratar «4 horas, dos días a la semana»; cuándo elegir la opción específica frente a la general; cuándo una respuesta sólo contesta otro eje) |
 
 Las reglas son generales (valen para cualquier pregunta del tipo) y no citan texto de
@@ -228,7 +228,7 @@ principal, que conoce la taxonomía):
 
 Con P305 adjudicada se rehízo su ejemplo (ahora «Minimal (<=5 hours/day)») y se reextrajo P3_Q1
 en v5 (`tools/actualizar_v5.sh`, 29 respuestas por corrida, respaldo en
-`Resultados_v5_previo*`). Las conclusiones por pregunta no cambian (16 consensos).
+`Resultados_v5_previo*`). Las conclusiones por pregunta no cambian (16 consensos; 15 desde la auditoría del 14-12).
 
 Puntuación final con las dos adjudicaciones (`tools/calibracion.py puntuar`):
 
@@ -245,7 +245,7 @@ idénticos en las tres corridas.
 **Decisión:** v5 pasa a ser la versión oficial (sitio, README, artículo).
 
 Publicación (05-12-2026): README, `docs/articulo/senales.md` (sección de calibración y Tabla Z),
-`docs/comparacion_estrella2020.md` (22 coinciden, 5 distinto estatus, 2 errores, 3 no
+`docs/comparacion_estrella2020.md` (entonces: 22 coinciden, 5 distinto estatus, 2 errores, 3 no
 sostenidas) y sitio. El sitio se construye con la corrida oficial y las señales de v4f:
 
     DELPHI_RESULTADOS=$PWD/Resultados_v5 DELPHI_SENALES_DIR=$PWD/Resultados_v4f ./run.sh --solo-sitio
@@ -279,3 +279,48 @@ Los dos cumplen el criterio. La diferencia de acuerdo es una respuesta (McNemar 
 mejora, y con 96 respuestas tampoco queda demostrada la equivalencia. Los tiempos son de días
 distintos, con distinta carga del servidor. v5 no cambia. Una corrida nueva con otro nivel es otra
 configuración: hay que declararla y volver a medirla.
+
+## Auditoría de lo publicado (14-12-2026)
+
+Se revisó línea por línea el sitio, el README, el artículo y la comparación contra los datos de v5.
+
+**Error de una regla, corregido.** Si el modelo ponía la unidad `count` o `none`, el número tomaba la
+unidad de la pregunta aunque el texto dijera qué contaba: «10 patients per week» y «20
+cardiovascular patients» entraban como horas en P1_Q6. La regla ya los excluía con `other`
+(`unit_from_raw`); ahora también con los otros dos, con su test. Afecta a v4f y a v5, sólo en P1_Q6:
+
+- **v5 queda en 15 consensos, no 16**: P1_Q6 pasa de consenso a insuficiente (4 respuestas con
+  horas). No consolidado 6, disenso estable 7, insuficiente 4. v4f sigue en 14, con P1_Q6 igual.
+- Frente a v4f cambian 5 preguntas, no 6.
+- El acuerdo con la experta no cambia en ninguna configuración (v5: 81,0 % sobre 242; 82,9 % en
+  prueba).
+
+**Precisión sobre la prueba.** Las rondas 2 y 3 se midieron con C1 y C2 congeladas (C2: 82,2 % con
+las adjudicaciones, +3,4 [−0,7; +8,2], p = 0,23). La cifra de v5 (82,9 %) es posterior: otra
+extracción con la misma configuración y un ejemplo corregido. No es correcto decir que v5 «se
+midió una sola vez»; los textos dan ahora las dos cifras.
+
+**Cifras que se habían quedado en v4** y ahora calcula el sitio: estabilidad (28 de 775 respuestas
+cambian entre las tres corridas; entre pares, 1,8–3,0 %), respuestas repetidas (34 de 35 con la
+misma etiqueta) y parecido medio entre panelistas. El 95,3 % de unanimidad que da `consolidar.py`
+es sobre las 741 respuestas con etiqueta y con la banda que escribe el modelo; con la banda del
+consenso y las 775, 96,4 %.
+
+## Segundo codificador (14-12-2026)
+
+Llegó la hoja del segundo codificador (misma muestra y orden que la de la experta; sólo letras, sin
+notas). `tools/acuerdo_codificadores.py`, etiquetas originales sin adjudicar, 215 respuestas con
+etiqueta de las dos personas:
+
+| | experta–2.º | sistema–experta | sistema–2.º |
+|---|---|---|---|
+| v4f (sin calibrar) | 69,8 % (κ 0,68) | 80,0 % (0,79) | 69,3 % (0,67) |
+| v5 (calibrada) | 69,8 % (κ 0,68) | 81,9 % (0,81) | 72,1 % (0,70) |
+| v5, rondas 2 y 3 (n = 131) | 67,9 % (κ 0,66) | 83,2 % (0,82) | 71,0 % (0,69) |
+
+* El 2.º codificador usó NA en el eje principal en 39 filas, y nunca NONE ni FUERA; una celda dice
+  «Falla». Las 29 que quedan sin etiqueta no cuentan. Como «ninguna opción encaja» (n = 244):
+  62,3 / 80,3 / 67,2 % con v5. Algunas NA están en respuestas con una opción clara: hay que
+  preguntarle qué quiso decir.
+* P4_Q6: las dos personas coinciden en 1 de 7 (la experta matiza, el 2.º marca «Yes»). P3_Q7: 6 de 8.
+  El acuerdo entre el sistema y la experta no basta para cerrar la decisión de P4_Q6.

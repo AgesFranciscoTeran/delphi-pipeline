@@ -10,7 +10,7 @@ Dos modos:
   python compare_models.py Resultados/validation_emily_done.xlsx
         # SOBRE LOS MISMOS ÍTEMS QUE ETIQUETÓ EMILY -> es el único modo que decide el modelo,
         # porque después score_validation puntúa a los dos contra el mismo gold:
-        #   python score_validation.py <hoja de Emily> Resultados/model_comparison.csv
+        #   python score_validation.py <hoja de la experta> Resultados/model_comparison.csv
 
 El primer modo mide acuerdo entre modelos (sin gold): sirve para encontrar dónde divergen y
 sembrar la muestra grande de la Fase 3. El segundo mide acierto contra la codificadora.
@@ -66,7 +66,7 @@ def comparable_label(res, tax):
     """
     Etiqueta comparable con el gold humano: la OPCIÓN en categóricas y la BANDA en numéricas
     (derivada del valor ya llevado a la unidad de la pregunta, igual que consensus_metrics y
-    score_validation). Emily etiqueta bandas, no valores: comparar "8 hours/day" contra
+    score_validation). La experta etiqueta bandas, no valores: comparar "8 hours/day" contra
     "Moderate" daría un kappa de cero por comparar cosas distintas.
     """
     if res.get("extraction_status") != "ok":

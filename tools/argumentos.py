@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Clasifica el argumento (el porqué) de cada respuesta en la taxonomía de Emily.
+"""Clasifica el argumento (el porqué) de cada respuesta en la taxonomía de la experta.
 
     DELPHI_RESULTADOS=Resultados_v4r python3 tools/argumentos.py [--k 3]
 
@@ -12,13 +12,13 @@ Salida:  <resultados>/04_argumentos.csv — una fila por respuesta de opción, c
 Cómo
 ----
 Una llamada por pregunta y corrida: el modelo recibe la pregunta, la lista cerrada de los nueve
-perfiles de Emily (con su descripción y ejemplo) y el argumento de cada respuesta, y asigna a
+perfiles de la experta (con su descripción y ejemplo) y el argumento de cada respuesta, y asigna a
 cada una el perfil cuyo razonamiento mejor la describe, o «Sin argumento». Se repite k veces y
 se vota, igual que con las posturas: una corrida sola del servidor no es una medición. Una
 respuesta sin mayoría queda «Sin argumento».
 
 La clasificación es automática y todavía no está validada contra una persona: la taxonomía es
-de Emily, las etiquetas son del sistema.
+de la experta, las etiquetas son del sistema.
 """
 import argparse
 import collections

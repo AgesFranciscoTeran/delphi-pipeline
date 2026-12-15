@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Convierte el .docx de Emily en el JSON que consume tools/build_taxonomy.py.
+"""Convierte el .docx de la experta en el JSON que consume tools/build_taxonomy.py.
 
     python3 tools/leer_docx_emily.py "Posturas varias opciones.docx" \\
             --salida docs/emily_posturas_varias_opciones.json
 
 Por qué existe
 --------------
-Este paso se venía haciendo a mano cada vez que Emily mandaba una versión, y es el primer
+Este paso se venía haciendo a mano cada vez que la experta mandaba una versión, y es el primer
 eslabón de la cadena: docx → JSON → taxonomy.py → corrida. Si el primer eslabón no es
 reproducible, no lo es ninguno. Con esto, una versión nueva del documento son dos comandos.
 
@@ -21,7 +21,7 @@ Estructura del documento
 Una celda cuyo primer párrafo NO es un tipo conocido se marca «(sin etiqueta)»: así vienen las
 continuaciones de rama («- No» y sus calificadores), que el generador sabe interpretar.
 
-También extrae los comentarios de Word: Emily los usa para decir cosas que no caben en una
+También extrae los comentarios de Word: la experta los usa para decir cosas que no caben en una
 celda («esta respuesta no responde la pregunta, debería eliminarse»), y perderlos sería perder
 decisiones suyas.
 
@@ -56,7 +56,7 @@ def parrafos(el):
 
 
 # Un eje se reconoce por cómo empieza su primer párrafo. La lista es deliberadamente laxa:
-# Emily escribe «Numerical per week», «Numerical sessions per month», «Quantitative»…
+# la experta escribe «Numerical per week», «Numerical sessions per month», «Quantitative»…
 TIPO = re.compile(r"^(nominal|binary|numerical|quantitative|cuantitativ|numeric)", re.I)
 
 
@@ -167,7 +167,7 @@ def main():
             print(f"  {donde:8}{sobre}")
             print(f"    [{c['autor']}] {c['texto'][:100]}")
         if sin_ancla:
-            # Pasa cuando Emily borra el texto comentado pero deja el comentario: Word lo guarda
+            # Pasa cuando la experta borra el texto comentado pero deja el comentario: Word lo guarda
             # en comments.xml sin rango en document.xml. Hay que preguntarle a qué se refería.
             print(f"\n  AVISO: {sin_ancla} comentario(s) sin ancla — Word los guardó sueltos.")
     print("\nSiguiente paso:  python3 tools/build_taxonomy.py")

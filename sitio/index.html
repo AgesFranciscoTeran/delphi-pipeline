@@ -210,7 +210,7 @@ footer p{max-width:46rem}
     <p class="kicker">Universidad San Francisco de Quito · Estudio Delphi de currículo médico</p>
     <h1>Qué decidió cada panel</h1>
     <p class="sub">Resultados del análisis computacional del estudio Delphi, panel por panel, y lo que hace falta para cerrar el artículo de método.</p>
-    <p class="corrida"><b>Resultados preliminares.</b> Clasificados por <code>zai-org/GLM-5.3-Flash</code> el 2026-12-04, contra la taxonomía <code>085dd31e8595</code>. Voto mayoritario de <b>3</b> corridas independientes, no una sola: ver «Qué es estable y qué no». La taxonomía es el documento «Posturas varias opciones» v4 de Emily (27-09-2026), con los acuerdos del 15-10-2026. La validación contra sus etiquetas (κ = 0,72) se midió con el modelo anterior y contra las opciones viejas, y hay que rehacerla. Faltan además las decisiones de taxonomía de la sección de abajo.</p>
+    <p class="corrida"><b>Resultados preliminares.</b> Clasificados por <code>zai-org/GLM-5.3-Flash</code> el 2026-12-05, contra la taxonomía <code>085dd31e8595</code>. Voto mayoritario de <b>3</b> corridas independientes, no una sola: ver <a href="index.html#confianza">«Qué es estable y qué no»</a>. Las categorías son las del documento «Posturas varias opciones» de la experta (su cuarta versión, 27-09-2026), con los acuerdos del 15-10-2026. El prompt está calibrado con etiquetas de la experta de la ronda 1. En las 242 respuestas que codificó a ciegas, el sistema coincide con ella en el <b>81,0 %</b> (κ = 0,80); <a href="revision.html#calibracion">detalle</a>. Dos personas coinciden entre sí en el 69,8 %; <a href="index.html#codificadores">comparación</a>.</p>
   </div>
 </header>
 <nav class="toc"><ul><li><a href="#paneles">Los paneles</a></li><li><a href="#metodo">Cómo funciona</a></li><li><a href="#estado">Estado</a></li><li><a href="#confianza">Confiabilidad</a></li><li><a href="revision.html">Qué revisar a mano</a></li></ul></nav>
@@ -220,7 +220,7 @@ footer p{max-width:46rem}
   <h2><span class="sec-n">01</span>Cuatro estudios, cuatro páginas</h2>
   <p class="lead">Los cuatro paneles son <b>estudios independientes</b>: ningún panelista participa en más de uno, y de las 32 preguntas sólo una se repite entre paneles. Por eso cada uno tiene su página y no se agregan ni se comparan resultados entre ellos.</p>
   <div class="panelgrid">
-<a class="panelcard" href="panel1.html"><h3>Panel 1</h3><p class="pc-meta">7 panelistas · 7 preguntas · 3 rondas</p><p class="pc-res"><b>3 de 7</b> preguntas con consenso · <b>0</b> con disenso estable</p><p class="pc-pend">0 decisiones pendientes · 3 preguntas numéricas</p></a><a class="panelcard" href="panel2.html"><h3>Panel 2</h3><p class="pc-meta">7 panelistas · 7 preguntas · 3 rondas</p><p class="pc-res"><b>3 de 7</b> preguntas con consenso · <b>2</b> con disenso estable</p><p class="pc-pend">0 decisiones pendientes · 1 pregunta numérica</p></a><a class="panelcard" href="panel3.html"><h3>Panel 3</h3><p class="pc-meta">10 panelistas · 10 preguntas · 3 rondas</p><p class="pc-res"><b>4 de 10</b> preguntas con consenso · <b>3</b> con disenso estable</p><p class="pc-pend">1 decisión pendiente · 5 preguntas numéricas</p></a><a class="panelcard" href="panel4.html"><h3>Panel 4</h3><p class="pc-meta">8 panelistas · 8 preguntas · 3 rondas</p><p class="pc-res"><b>6 de 8</b> preguntas con consenso · <b>2</b> con disenso estable</p><p class="pc-pend">1 decisión pendiente · 3 preguntas numéricas</p></a>
+<a class="panelcard" href="panel1.html"><h3>Panel 1</h3><p class="pc-meta">7 panelistas · 7 preguntas · 3 rondas</p><p class="pc-res"><b>2 de 7</b> preguntas con consenso · <b>0</b> con disenso estable</p><p class="pc-pend">0 decisiones pendientes · 3 preguntas numéricas</p></a><a class="panelcard" href="panel2.html"><h3>Panel 2</h3><p class="pc-meta">7 panelistas · 7 preguntas · 3 rondas</p><p class="pc-res"><b>3 de 7</b> preguntas con consenso · <b>2</b> con disenso estable</p><p class="pc-pend">0 decisiones pendientes · 1 pregunta numérica</p></a><a class="panelcard" href="panel3.html"><h3>Panel 3</h3><p class="pc-meta">10 panelistas · 10 preguntas · 3 rondas</p><p class="pc-res"><b>4 de 10</b> preguntas con consenso · <b>3</b> con disenso estable</p><p class="pc-pend">1 decisión pendiente · 5 preguntas numéricas</p></a><a class="panelcard" href="panel4.html"><h3>Panel 4</h3><p class="pc-meta">8 panelistas · 8 preguntas · 3 rondas</p><p class="pc-res"><b>6 de 8</b> preguntas con consenso · <b>2</b> con disenso estable</p><p class="pc-pend">1 decisión pendiente · 3 preguntas numéricas</p></a>
   </div>
   <div class="callout">
     <span class="ct">Por qué no hay una tabla que los junte</span>
@@ -233,7 +233,7 @@ footer p{max-width:46rem}
 
 <section id="metodo">
   <h2><span class="sec-n">02</span>Cómo se obtienen los números</h2>
-  <p>Los panelistas responden con texto libre. Emily define, para cada pregunta, el conjunto
+  <p>Los panelistas responden con texto libre. La experta define, para cada pregunta, el conjunto
   cerrado de respuestas posibles; un modelo de lenguaje alojado <b>en el servidor de la
   universidad</b> —los datos nunca salen de la infraestructura institucional— asigna cada
   respuesta a una de esas opciones; y se mide, ronda por ronda, cuánto se concentra el panel.
@@ -244,7 +244,7 @@ footer p{max-width:46rem}
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-05T05:25:15.379022</dc:date>
+    <dc:date>2026-12-15T03:49:55.032938</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -278,17 +278,17 @@ Q 12.549465 12.916528 12.549465 18.633057
 L 12.549465 99.379019 
 Q 12.549465 105.095547 17.89893 105.095547 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 152.301306 59.006038 
 Q 160.331463 59.006038 167.019979 59.006038 
-" clip-path="url(#pcd7ec2706c)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 162.619979 56.806038 
 L 167.019979 59.006038 
 L 162.619979 61.206038 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
     <path d="M 177.045521 105.095547 
@@ -301,17 +301,17 @@ Q 171.696056 12.916528 171.696056 18.633057
 L 171.696056 99.379019 
 Q 171.696056 105.095547 177.045521 105.095547 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #fdf6e7; stroke: #c9a227; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #fdf6e7; stroke: #c9a227; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 311.447896 59.006038 
 Q 319.478053 59.006038 326.16657 59.006038 
-" clip-path="url(#pcd7ec2706c)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 321.76657 56.806038 
 L 326.16657 59.006038 
 L 321.76657 61.206038 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
     <path d="M 336.192111 105.095547 
@@ -324,17 +324,17 @@ Q 330.842646 12.916528 330.842646 18.633057
 L 330.842646 99.379019 
 Q 330.842646 105.095547 336.192111 105.095547 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 470.594486 59.006038 
 Q 478.624644 59.006038 485.31316 59.006038 
-" clip-path="url(#pcd7ec2706c)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 480.91316 56.806038 
 L 485.31316 59.006038 
 L 480.91316 61.206038 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
     <path d="M 495.338702 105.095547 
@@ -347,17 +347,17 @@ Q 489.989236 12.916528 489.989236 18.633057
 L 489.989236 99.379019 
 Q 489.989236 105.095547 495.338702 105.095547 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 629.741077 59.006038 
 Q 637.771234 59.006038 644.459751 59.006038 
-" clip-path="url(#pcd7ec2706c)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: none; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
     <path d="M 640.059751 56.806038 
 L 644.459751 59.006038 
 L 640.059751 61.206038 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #898781; stroke: #898781; stroke-width: 1.2; stroke-linecap: round"/>
    </g>
    <g id="patch_10">
     <path d="M 654.485292 105.095547 
@@ -370,7 +370,7 @@ Q 649.135827 12.916528 649.135827 18.633057
 L 649.135827 99.379019 
 Q 649.135827 105.095547 654.485292 105.095547 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #f4f7fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 332.848696 187.270642 
@@ -383,17 +383,17 @@ Q 327.49923 132.963623 327.49923 138.680151
 L 327.49923 181.554113 
 Q 327.49923 187.270642 332.848696 187.270642 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #ffffff; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #898781; stroke-linejoin: miter"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #ffffff; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #898781; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 399.048328 132.393505 
 Q 399.048328 120.102905 399.048328 108.930339 
-" clip-path="url(#pcd7ec2706c)" style="fill: none; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #898781; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: none; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #898781; stroke-linecap: round"/>
     <path d="M 397.048328 112.930339 
 L 399.048328 108.930339 
 L 401.048328 112.930339 
 z
-" clip-path="url(#pcd7ec2706c)" style="fill: #898781; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #898781; stroke-linecap: round"/>
+" clip-path="url(#p84a9b1cf1f)" style="fill: #898781; stroke-dasharray: 3,2; stroke-dashoffset: 0; stroke: #898781; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #0b0b0b" x="80.755147" y="33.868308" transform="rotate(-0 80.755147 33.868308)">Respuestas en texto libre</text>
@@ -432,16 +432,17 @@ z
     <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #52514e" transform="translate(676.826977 74.077494)">× estabilidad ≤ 15 %</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #52514e" transform="translate(347.731109 157.966718)">Validación contra personas</text>
-    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #52514e" transform="translate(344.198296 166.765796)">(dos codificadores, en curso)</text>
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #52514e" transform="translate(347.731109 153.567179)">Validación contra personas</text>
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #52514e" transform="translate(363.207203 162.366257)">(dos codificadores,</text>
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; fill: #52514e" transform="translate(381.825421 171.165335)">a ciegas)</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 7.2px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #8a6d10" x="239.901737" y="126.532528" transform="rotate(-0 239.901737 126.532528)">definida por Emily</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans', 'Helvetica', 'Arial', sans-serif; text-anchor: middle; fill: #8a6d10" x="239.901737" y="126.532528" transform="rotate(-0 239.901737 126.532528)">definida por la experta</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pcd7ec2706c">
+  <clipPath id="p84a9b1cf1f">
    <rect x="7.2" y="7.2" width="783.696655" height="189.36"/>
   </clipPath>
  </defs>
@@ -460,15 +461,15 @@ z
 <tr><td class="capa">Calcular el consenso de cada pregunta</td><td><span class="est e-ok">Listo</span></td><td class="qtxt">Mediana y rango para las numéricas, distribución y n para las de opción. Las respuestas fuera de tema se cuentan aparte y no entran en el denominador.</td><td class="quien">—</td></tr>
 <tr><td class="capa">Resultados numéricos</td><td><span class="est e-ok">Listo</span></td><td class="qtxt">Unidades declaradas y bandas contiguas (acordadas el 15-10-2026). El consenso se mide sobre la banda, con el mismo criterio que las preguntas de opción.</td><td class="quien">—</td></tr>
 <tr><td class="capa">Definir qué cuenta como «consenso»</td><td><span class="est e-ok">Listo</span></td><td class="qtxt">Fijado a priori el 15-10-2026 con la literatura Delphi: acuerdo alto (≥ 70 %) y estable (cambio neto ≤ 15 % entre las dos últimas rondas). Se reporta también con 75 y 80 %.</td><td class="quien">—</td></tr>
-<tr><td class="capa">Saber si el sistema codifica tan bien como una persona</td><td><span class="est e-wip">A medias</span></td><td class="qtxt">44 respuestas etiquetadas por una sola persona, repartidas entre los cuatro paneles: unas 11 por panel, y contra las opciones anteriores a la v4. Las hojas para la validación formal ya están generadas: 244 respuestas estratificadas por pregunta y ronda, ciegas, una por codificador. Falta que dos personas las etiqueten.</td><td class="quien">Emily + 2.º codificador</td></tr>
-<tr><td class="capa">Las razones que dan los panelistas</td><td><span class="est e-wip">A medias</span></td><td class="qtxt">Taxonomía de argumentos de Emily (nueve perfiles) adoptada el 16-10-2026; cada respuesta se clasifica con voto de tres corridas y el grafo postura → argumento está en cada panel. Falta validar la clasificación contra una persona.</td><td class="quien">Emily + 2.º codificador</td></tr>
+<tr><td class="capa">Saber si el sistema codifica tan bien como una persona</td><td><span class="est e-ok">Medido</span></td><td class="qtxt">Dos personas codificaron a ciegas la misma muestra; su acuerdo entre sí y con el sistema está en «Confiabilidad». Falta discutir sus desacuerdos.</td><td class="quien">La experta + 2.º codificador</td></tr>
+<tr><td class="capa">Las razones que dan los panelistas</td><td><span class="est e-wip">A medias</span></td><td class="qtxt">Taxonomía de argumentos de la experta (nueve perfiles) adoptada el 16-10-2026; cada respuesta se clasifica con voto de tres corridas y el grafo postura → argumento está en cada panel. Falta validar la clasificación contra una persona.</td><td class="quien">La experta + 2.º codificador</td></tr>
     </tbody>
   </table></div>
   <div class="callout">
     <span class="ct">Qué hay que hacer ahora, en orden</span>
-    <p><b>1. Segundo codificador</b> sobre la muestra de validación que ya codificó Emily (la
-    hoja B existe), para saber cuánto coinciden dos personas entre sí.
-    <br><b>2. Revisar P3_Q7 y P4_Q6</b> (Emily).
+    <p><b>1. Discutir los desacuerdos</b> entre los dos codificadores, empezando por las opciones
+    que se solapan («Yes» y «Yes, only…»).
+    <br><b>2. Revisar P3_Q7 y P4_Q6</b> (la experta).
     <br><b>3. Poner el veredicto</b> a la hoja de contraste con las síntesis de los
     facilitadores.</p>
   </div>
@@ -478,15 +479,13 @@ z
   <h2><span class="sec-n">04</span>Confiabilidad</h2>
   <p class="lead">La respuesta a «¿por qué creerle a estos números?». No hace falta leerla para
   usar los resultados.</p>
-  <div class="callout warn"><span class="ct">Una de las cuatro comprobaciones está rehecha con el modelo actual</span><p>La consistencia está medida con <code>zai-org/GLM-5.3-Flash</code> y la taxonomía v4. Las otras tres se midieron con <code>google/gemma-4-12B-it</code>, que el servidor ya no sirve, y contra una taxonomía anterior: describen cómo se comprueba el método, pero <b>no la corrida que produjo los números de arriba</b>. Debajo de cada una se dice qué falta para rehacerla.</p></div>
+  <div class="callout warn"><span class="ct">Cuatro de las seis comprobaciones son de la corrida actual</span><p>La consistencia, el acuerdo con la experta, la comparación con el segundo codificador y el contraste con el análisis publicado son de la corrida que produjo los números de arriba. El contraste con los facilitadores y la comparación de dos modelos se hicieron con <code>google/gemma-4-12B-it</code>, que el servidor ya no sirve, y con una taxonomía anterior: describen cómo se comprobó el método, <b>no esta corrida</b>.</p></div>
 
   <h3>Consistencia <span class="est e-ok">Modelo actual</span></h3>
-  <p>Treinta panelistas repitieron su respuesta palabra por palabra entre rondas, y el sistema les
-  dio la misma etiqueta en los treinta casos: 24 de opción y 6 numéricas. Se cumple en el voto
-  consolidado y en cada una de las tres corridas por separado.</p>
+  <p>En 35 casos un panelista repitió su respuesta palabra por palabra en la ronda siguiente. El sistema les dio la misma etiqueta en <b>34 de 35</b>.</p>
 
   <h3>Acuerdo con la codificación manual <span class="est e-ok">Modelo actual</span></h3>
-  <p>Emily codificó a ciegas 244 respuestas, estratificadas por pregunta y ronda, sin ver
+  <p>La experta codificó a ciegas 244 respuestas, estratificadas por pregunta y ronda, sin ver
   nada del sistema; 242 tienen etiqueta. El voto coincide con ella en el
   <b>81,0 %</b> (κ 0,80):
   83 % en las preguntas de opciones y
@@ -495,6 +494,33 @@ z
   con sus etiquetas de la ronda 1; el detalle, la calibración y qué respuestas conviene revisar
   están en <a href="revision.html">Qué revisar a mano</a>. La validación anterior (44 respuestas,
   75 %, κ 0,72) se hizo con otra taxonomía y no se compara.</p>
+
+  <h3 id="codificadores">Dos personas y el sistema</h3>
+  <p>Una segunda persona codificó a ciegas la misma muestra. Sobre las 215 respuestas que
+  tienen etiqueta de las dos:</p>
+  <div class="scroll"><table class="tcapas">
+    <thead><tr><th>Comparación</th><th>Acuerdo [IC 95 %]</th><th>κ [IC 95 %]</th></tr></thead>
+    <tbody><tr><td>La experta y el segundo codificador</td><td>69,8 % [63,7; 76,3]</td><td>0,68 [0,61; 0,74]</td></tr>
+    <tr><td>El sistema y la experta</td><td>81,9 % [76,3; 87,0]</td><td>0,81 [0,75; 0,86]</td></tr>
+    <tr><td>El sistema y el segundo codificador</td><td>72,1 % [66,0; 78,1]</td><td>0,70 [0,64; 0,77]</td></tr></tbody>
+  </table></div>
+  <p>El segundo codificador coincide con el sistema tanto como con la experta (diferencia
+  2,3 puntos, IC 95 % [-2,3; 7,0]). Cuando las
+  dos personas coinciden (150 respuestas), el sistema dice lo mismo en
+  139. Cuando difieren (65), se queda con la experta en
+  37 y con el segundo codificador en 16: aplica la
+  taxonomía como la lee quien la escribió y cuyos ejemplos tiene en el prompt. Por eso el acuerdo
+  con la experta no significa que el sistema codifique mejor que una persona.</p>
+
+  <h3>Contraste con el análisis publicado <span class="est e-ok">Modelo actual</span></h3>
+  <p>Estos mismos cuatro paneles ya se analizaron a mano en Estrella Porter et al. (2020,
+  <i>Medical Teacher</i>, <a href="https://doi.org/10.1080/0142159X.2020.1792865">doi</a>). Se
+  comparó la conclusión publicada de cada una de las 32 preguntas con la del sistema, y las
+  diferencias se revisaron leyendo las respuestas de la ronda final: <b>21
+  coinciden</b>; en 6 el contenido es el mismo, pero aquí no llega a consenso con
+  el criterio del 70 %; en 2 se equivoca el sistema, y en
+  3 las respuestas de la ronda final no sostienen la frase publicada. El detalle
+  está en docs/comparacion_estrella2020.md.</p>
 
   <h3>Contraste con los facilitadores <span class="est e-wip">Modelo anterior</span></h3>
   <p>Con el modelo anterior, las conclusiones coincidían con las síntesis escritas a mano, y en
@@ -507,14 +533,12 @@ z
   <h3>Dos modelos distintos <span class="est e-wip">Modelo anterior</span></h3>
   <p>Se probaron dos sistemas de familias diferentes sobre las mismas 44 respuestas, con
   resultados equivalentes; de los ocho errores que le quedaban al elegido, siete eran
-  exactamente las mismas respuestas que fallaba el otro. Hoy el servidor de modelos rápido sirve
-  un solo modelo. Hay otros en la máquina, pero cargarlos ocupa memoria de GPU compartida y hay
-  que pedirlo antes.</p>
+  exactamente las mismas respuestas que fallaba el otro.</p>
 
   <h3>Qué es estable y qué no</h3>
-  <p>Tres corridas completas del mismo código sobre los mismos datos, a temperatura 0 y con semilla fija, difieren en <b>entre el 2,8 y el 4,1 % de las etiquetas</b> según el par que se compare, en proporciones parecidas en las categóricas y en las numéricas; 41 de las 775 respuestas no reciben la misma etiqueta en las tres. No es un fallo del pipeline — el servidor agrupa peticiones en lotes de composición variable y la aritmética en coma flotante no es asociativa, así que el mismo texto puede recibir distinta etiqueta según con qué otras respuestas le tocó viajar.</p>
+  <p>Las 3 corridas completas del mismo código sobre los mismos datos, a temperatura 0 y con semilla fija, difieren en <b>entre el 1,8 y el 3,0 % de las etiquetas</b> según el par que se compare; 28 de las 775 respuestas no reciben la misma etiqueta en todas. No es un fallo del pipeline: el servidor agrupa peticiones en lotes de composición variable y la aritmética en coma flotante no es asociativa, así que el mismo texto puede recibir distinta etiqueta según con qué otras respuestas le tocó viajar.</p>
   <p>Por eso <b>una corrida sola no es una medición</b>, sino una muestra de un clasificador estocástico. Lo que se publica aquí es el voto mayoritario de varias corridas, y cada respuesta lleva su grado de acuerdo entre ellas.</p>
-  <p><b>Lo que importa es si cambian las conclusiones.</b> <b>6 de 75</b> conclusiones de ronda final cambian según qué corrida suelta se mire (P1_Q6, P2_Q1, P2_Q2, P3_Q4), y en <b>P1_Q6</b> el voto no coincide con la mayoría de las corridas. Las respuestas en las que las 3 corridas no forman mayoría quedan sin clasificar en vez de resolverse por el orden de las corridas.</p>
+  <p><b>Lo que importa es si cambian las conclusiones.</b> <b>4 de 75</b> conclusiones de ronda final cambian según qué corrida suelta se mire (P2_Q1, P2_Q2, P3_Q4), y en todas el voto coincide con lo que dice la mayoría de las corridas. Las respuestas en las que las 3 corridas no forman mayoría quedan sin clasificar en vez de resolverse por el orden de las corridas.</p>
 
   <h3>Sobre los números anteriores</h3>
   <p>Si alguien recuerda conclusiones distintas de una versión previa: el análisis anterior tenía
@@ -525,8 +549,8 @@ z
 </main>
 <footer>
   <div class="wrap">
-    <p>Documento de trabajo interno · 4 de diciembre de 2026. 
-    Generado desde la salida del pipeline; ningún número está escrito a mano.</p>
+    <p>Documento de trabajo interno · 5 de diciembre de 2026. 
+    Las cifras de esta corrida se calculan desde la salida del pipeline.</p>
   </div>
 </footer>
 </body>

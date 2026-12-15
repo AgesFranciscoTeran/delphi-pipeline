@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Corridas v5 en spark-adi: el prompt de v4f calibrado con la experta (configuración C2 de
-# docs/experimento_calibracion.md): 3 ejemplos de Emily de la ronda 1 por pregunta (dejando
+# docs/experimento_calibracion.md): 3 ejemplos de la experta de la ronda 1 por pregunta (dejando
 # fuera la propia respuesta) + la regla del total semanal (docs/calibracion_reglas.md).
 # Todo lo demás (modelo, taxonomía, bandas, consenso) igual que v4f. Cambia el prompt de todas
 # las respuestas, así que se reextraen las 775 en cada corrida.

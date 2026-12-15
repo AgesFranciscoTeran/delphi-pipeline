@@ -1,4 +1,4 @@
-# Revisión — «Posturas varias opciones» v2 (documento de Emily, 14-09-2026)
+# Revisión — «Posturas varias opciones» v2 (documento de la experta, 14-09-2026)
 
 Contraste de la **segunda versión** contra la primera (8-09-2026) y contra la taxonomía que corre
 hoy en `pipeline/taxonomy.py` y `pipeline/stance_map.py`. Las 32 preguntas emparejaron por texto en
@@ -137,7 +137,7 @@ periodos, los pisos de banda) son arreglos puntuales del documento, no decisione
 preguntas, así que el caché de extracción queda inservible y los números publicados hoy en el sitio
 cambian por completo. Son unos 40 segundos de cómputo.
 
-**La validación de Emily hay que rehacerla.** Las 44 etiquetas están hechas contra la taxonomía
+**La validación de la experta hay que rehacerla.** Las 44 etiquetas están hechas contra la taxonomía
 vieja; con opciones nuevas dejan de ser un patrón válido para medir el acuerdo.
 
 **El orden que propongo:** cerrar P3_Q7 y los cuatro periodos primero (es lo que más respuestas

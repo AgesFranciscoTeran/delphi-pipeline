@@ -1,8 +1,8 @@
 """
-Kappa de cada modelo contra las etiquetas de Emily (v2). Faltaba en la v1 (el README lo citaba).
+Kappa de cada modelo contra las etiquetas de la experta (v2). Faltaba en la v1 (el README lo citaba).
 
 Entradas:
-  * la hoja de validación llenada por Emily (`validation_emily_done.xlsx` o la que genere
+  * la hoja de validación llenada por la experta (`validation_emily_done.xlsx` o la que genere
     make_validation_sample.py): columnas response_id, question_type, human_label, notes.
     `human_label` puede ser una LETRA (A, B…), un NÚMERO (1-based; 0 = ninguna), el TEXTO de la
     opción / banda, "NONE"/"--" (ninguna encaja / respuesta inválida) o una categoría nueva que

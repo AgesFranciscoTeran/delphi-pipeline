@@ -2,7 +2,7 @@
 Auditoría rápida: distribución que produce el pipeline por pregunta-ronda, al lado de la
 síntesis que escribió el facilitador para esa misma pregunta-ronda, y de las respuestas crudas.
 
-No es validación formal (eso es la Fase 3 con Emily y un segundo codificador); es el chequeo de
+No es validación formal (eso es la Fase 3 con la experta y un segundo codificador); es el chequeo de
 plausibilidad que en el diagnóstico del 28-08-2026 destapó las inversiones. Genera un Excel con
 una columna vacía "veredicto_humano" para anotar en minutos si la distribución es creíble.
 

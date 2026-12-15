@@ -1,10 +1,10 @@
 """
-Taxonomía de preguntas y opciones — definida y revisada por Emily (experta de dominio).
+Taxonomía de preguntas y opciones — definida y revisada por la experta de dominio.
 
 GENERADO por tools/build_taxonomy.py desde docs/emily_posturas_varias_opciones.json.
-NO EDITAR A MANO: edita el documento de Emily, vuelve a extraer el JSON y regenera.
+NO EDITAR A MANO: edita el documento de la experta, vuelve a extraer el JSON y regenera.
 
-Fuente: «Posturas varias opciones» v4 (Emily, 27-09-2026).
+Fuente: «Posturas varias opciones» v4 (la experta, 27-09-2026).
 
 Cómo se aplanó el árbol
 -----------------------
@@ -21,9 +21,9 @@ Tipos:
 
 'extra_axes' (sólo en preguntas cuantitativas) es lo que la v2 añade y esta corrida todavía
 NO mide: convertir esas preguntas a nominal destruiría la capa numérica. Medir varios ejes a
-la vez es la Fase 1 y necesita confirmación de Emily.
+la vez es la Fase 1 y necesita confirmación de la experta.
 
-Numeración de Emily -> nuestros IDs:
+Numeración de la experta -> nuestros IDs:
   Panel 1 -> #1-7   (P1_Q1 .. P1_Q7)
   Panel 2 -> #8-14  (P2_Q1 .. P2_Q7)
   Panel 3 -> #15-24 (P3_Q1 .. P3_Q10)

@@ -31,7 +31,7 @@ API_KEY = _os.environ.get("DELPHI_API_KEY", "local")
 # y vuelve a extraer con un solo modelo. Anotar cuál se usó: sale en run_manifest.json.
 # 14-09-2026: la universidad dejó de servir google/gemma-4-12B-it en este puerto y no lo va a
 # reponer. GLM pasa a ser el modelo de trabajo. Todo lo anterior a esta fecha —incluida la
-# validación contra las etiquetas de Emily, κ = 0,72— se midió con Gemma y no es comparable.
+# validación contra las etiquetas de la experta, κ = 0,72— se midió con Gemma y no es comparable.
 URL_LLM = _os.environ.get("DELPHI_LLM_URL", "https://ai.usfq.edu.ec/api/agents/llm/main/v1")
 MODEL_LLM = _os.environ.get("DELPHI_MODELO", "zai-org/GLM-5.3-Flash")
 
@@ -96,7 +96,7 @@ RESPONSE_TYPE_INDIVIDUAL = "Individual"
 RESPONSE_TYPE_SYNTHESIS = "Synthesis"
 
 # Marcadores de "sin respuesta" que se consideran vacíos (además de NaN y "")
-# Emily añade a algunas preguntas una opción para las respuestas que no contestan lo que se
+# la experta añade a algunas preguntas una opción para las respuestas que no contestan lo que se
 # pregunta. No es una postura ni un fallo de la taxonomía: se clasifica aparte («fuera de tema»)
 # y sale del denominador del consenso. Si contara, un «no responde» colgado de la celda «- No»
 # sumaría como un voto en contra.
@@ -114,7 +114,7 @@ EMPTY_MARKERS = {"nan", "n.a.", "na", "n/a", "-", "--", "."}
 SHORT_RESPONSE_CHARS = 15  # sólo informativo (columna is_short); NO excluye
 
 # ── Criterios de consenso ─────────────────────────────────────────────────────
-# Fijados A PRIORI el 15-10-2026 en la reunión con Emily, desde la literatura Delphi y ANTES de
+# Fijados A PRIORI el 15-10-2026 en la reunión con la experta, desde la literatura Delphi y ANTES de
 # recalcular resultados (docs/criterios_consenso.md). No se ajustan mirando los datos: si alguno
 # cambia, cambia la fecha y se dice en el artículo.
 #   Acuerdo: % de las respuestas clasificadas en la etiqueta modal (opción, postura o banda).
@@ -140,9 +140,9 @@ UNIT_VOCAB = [
 # Conversiones explícitas hacia la unidad canónica de la pregunta. Sólo estas; lo demás
 # se reporta como "unidad distinta" y no entra en el consenso numérico.
 UNIT_CONVERSIONS = {
-    ("hours/day", "hours/week"): 5.0,        # semana lectiva de 5 días (Emily: "20h para 5 días")
+    ("hours/day", "hours/week"): 5.0,        # semana lectiva de 5 días (la experta: "20h para 5 días")
     ("hours/week", "hours/day"): 1 / 5.0,
-    ("hours/module", "hours/week"): 1 / 4.0, # Emily: "cada módulo dura aprox 1 mes" (≈ 4 semanas)
+    ("hours/module", "hours/week"): 1 / 4.0, # la experta: "cada módulo dura aprox 1 mes" (≈ 4 semanas)
     ("hours/module", "hours/day"): 1 / 20.0,
     ("years", "semesters"): 2.0,             # un año académico = 2 semestres (definición, no criterio)
     ("semesters", "years"): 0.5,

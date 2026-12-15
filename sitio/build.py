@@ -182,6 +182,19 @@ def tabla_cuant(filas):
   </table></div>{aviso}'''
 
 
+def con_acuerdo(texto):
+    """Rellena {acuerdo_p3q7_p4q6} con la validación de la corrida."""
+    a = datos.acuerdo_preguntas(["P3_Q7", "P4_Q6"])
+    frase = (f"En las {a[1]} respuestas de estas dos preguntas que la experta codificó a ciegas, el "
+             f"sistema coincide con ella en {a[0]}." if a else "")
+    c = datos.codificadores()
+    if c:
+        p = c["por_pregunta"]
+        frase += (f" Las dos personas que codificaron coinciden entre sí en {p['P3_Q7']['hh']} de "
+                  f"{p['P3_Q7']['n']} en P3_Q7, pero sólo en {p['P4_Q6']['hh']} de {p['P4_Q6']['n']} en P4_Q6.")
+    return texto.replace("{acuerdo_p3q7_p4q6}", frase)
+
+
 def decisiones_de(panel):
     """El número de cada decisión es su posición en contenido.DECISIONES, que está ordenada por
     urgencia. Así el mismo asunto lleva el mismo número en las cuatro páginas y reordenar la
@@ -189,7 +202,7 @@ def decisiones_de(panel):
     ds = [(i, d) for i, d in enumerate(contenido.DECISIONES, 1) if panel in d["paneles"]]
     return "\n".join(
         f'<div class="dec"><h3><span class="numdec">{i}</span>{d["titulo"]}</h3>'
-        f'<p>{d["hoy"]}</p><p class="ev"><span class="lbl">Evidencia</span>{d["evidencia"]}</p>'
+        f'<p>{con_acuerdo(d["hoy"])}</p><p class="ev"><span class="lbl">Evidencia</span>{d["evidencia"]}</p>'
         f'<div class="pide"><span class="lbl">Decisión</span>{d["decision"]}</div></div>'
         for i, d in ds), len(ds)
 
@@ -209,7 +222,7 @@ def banda_corrida():
     if consolidado:
         k = consolidado.get("k_corridas")
         aviso = (f' Voto mayoritario de <b>{k}</b> corridas independientes, no una sola: '
-                 f'ver «Qué es estable y qué no».')
+                 f'ver <a href="index.html#confianza">«Qué es estable y qué no»</a>.')
         fecha = str(consolidado.get("timestamp", fecha))[:10]
     else:
         fallidas = int(r.get("n_failed", 0) or 0)
@@ -220,8 +233,109 @@ def banda_corrida():
     return (f'<p class="corrida"><b>Resultados preliminares.</b> Clasificados por '
             f'<code>{esc(str(r.get("model", "?")))}</code> el {fecha}, contra la taxonomía '
             f'<code>{esc(str(r.get("taxonomy_hash", "?")))}</code>.{aviso} '
-            f'{contenido.NOTA_MODELO} Faltan además las decisiones de taxonomía de la sección '
-            f'de abajo.</p>')
+            f'{contenido.NOTA_MODELO} {frase_validacion()}</p>')
+
+
+def frase_validacion():
+    """Una frase con el acuerdo contra la experta de esta corrida, para la banda de cabecera."""
+    r = datos.validacion()
+    if not r:
+        return "Esta corrida todavía no está validada contra las etiquetas de la experta."
+    v = r["voto"]["todas"]
+    return (f'El prompt está calibrado con etiquetas de la experta de la ronda 1. En las {v["n"]} '
+            f'respuestas que codificó a ciegas, el sistema coincide con ella en el '
+            f'<b>{_coma(100 * v["acuerdo"], 1)} %</b> (κ = {_coma(v["kappa"])}); '
+            f'<a href="revision.html#calibracion">detalle</a>.{frase_codificadores()}')
+
+
+def frase_codificadores():
+    c = datos.codificadores()
+    if not c:
+        return " Falta un segundo codificador."
+    return (f' Dos personas coinciden entre sí en el '
+            f'{_coma(100 * c["todas"]["experta_segundo"]["acuerdo"][0], 1)} %; '
+            f'<a href="index.html#codificadores">comparación</a>.')
+
+
+def parrafo_codificadores():
+    """Las dos personas entre sí y el sistema con cada una, sobre las mismas respuestas."""
+    c = datos.codificadores()
+    if not c:
+        return ""
+    t = c["todas"]
+
+    def fila(nombre, k):
+        a, kp = t[k]["acuerdo"], t[k]["kappa"]
+        return (f'<tr><td>{nombre}</td><td>{_coma(100 * a[0], 1)} % [{_coma(100 * a[1], 1)}; '
+                f'{_coma(100 * a[2], 1)}]</td><td>{_coma(kp[0])} [{_coma(kp[1])}; {_coma(kp[2])}]</td></tr>')
+    hc, hd = t["humanos_coinciden"], t["humanos_difieren"]
+    d = t["dif_sistema_segundo_menos_humanos"]
+    return f'''<h3 id="codificadores">Dos personas y el sistema</h3>
+  <p>Una segunda persona codificó a ciegas la misma muestra. Sobre las {t["n"]} respuestas que
+  tienen etiqueta de las dos:</p>
+  <div class="scroll"><table class="tcapas">
+    <thead><tr><th>Comparación</th><th>Acuerdo [IC 95 %]</th><th>κ [IC 95 %]</th></tr></thead>
+    <tbody>{fila("La experta y el segundo codificador", "experta_segundo")}
+    {fila("El sistema y la experta", "sistema_experta")}
+    {fila("El sistema y el segundo codificador", "sistema_segundo")}</tbody>
+  </table></div>
+  <p>El segundo codificador coincide con el sistema tanto como con la experta (diferencia
+  {_coma(100 * d[0], 1)} puntos, IC 95 % [{_coma(100 * d[1], 1)}; {_coma(100 * d[2], 1)}]). Cuando las
+  dos personas coinciden ({hc["n"]} respuestas), el sistema dice lo mismo en
+  {hc["sistema_igual"]}. Cuando difieren ({hd["n"]}), se queda con la experta en
+  {hd["sistema_con_experta"]} y con el segundo codificador en {hd["sistema_con_segundo"]}: aplica la
+  taxonomía como la lee quien la escribió y cuyos ejemplos tiene en el prompt. Por eso el acuerdo
+  con la experta no significa que el sistema codifique mejor que una persona.</p>'''
+
+
+def parrafo_estabilidad():
+    e = datos.estabilidad_etiquetas()
+    if not e:
+        return ""
+    return (f'<p>Las {e["k"]} corridas completas del mismo código sobre los mismos datos, a temperatura '
+            f'0 y con semilla fija, difieren en <b>entre el {_coma(100 * e["par_min"], 1)} y el '
+            f'{_coma(100 * e["par_max"], 1)} % de las etiquetas</b> según el par que se compare; '
+            f'{e["inestables"]} de las {e["n"]} respuestas no reciben la misma etiqueta en todas. No '
+            f'es un fallo del pipeline: el servidor agrupa peticiones en lotes de composición '
+            f'variable y la aritmética en coma flotante no es asociativa, así que el mismo texto '
+            f'puede recibir distinta etiqueta según con qué otras respuestas le tocó viajar.</p>')
+
+
+def parrafo_publicado():
+    """Contraste con el artículo publicado. Los conteos salen de la columna Veredicto de
+    docs/comparacion_estrella2020.md, que se lee a mano pregunta por pregunta."""
+    import re
+    ruta = os.path.join(os.path.dirname(AQUI), "docs", "comparacion_estrella2020.md")
+    if not os.path.exists(ruta):
+        return ""
+    with open(ruta, encoding="utf-8") as f:
+        ver = [l.strip().strip("|").split("|")[-1].strip().strip("*")
+               for l in f if re.match(r"\| P\d_Q\d+ ", l)]
+    c = {k: sum(v.startswith(k) for v in ver)
+         for k in ("Coincide", "Mismo contenido", "Error del pipeline", "No sostenida")}
+    assert sum(c.values()) == len(ver), "veredicto sin reconocer en la comparación"
+    return f"""<h3>Contraste con el análisis publicado <span class="est e-ok">Modelo actual</span></h3>
+  <p>Estos mismos cuatro paneles ya se analizaron a mano en Estrella Porter et al. (2020,
+  <i>Medical Teacher</i>, <a href="https://doi.org/10.1080/0142159X.2020.1792865">doi</a>). Se
+  comparó la conclusión publicada de cada una de las {len(ver)} preguntas con la del sistema, y las
+  diferencias se revisaron leyendo las respuestas de la ronda final: <b>{c["Coincide"]}
+  coinciden</b>; en {c["Mismo contenido"]} el contenido es el mismo, pero aquí no llega a consenso con
+  el criterio del 70 %; en {c["Error del pipeline"]} se equivoca el sistema, y en
+  {c["No sostenida"]} las respuestas de la ronda final no sostienen la frase publicada. El detalle
+  está en docs/comparacion_estrella2020.md.</p>"""
+
+
+def parrafo_repetidas():
+    r = datos.respuestas_repetidas()
+    return (f'<p>En {r["n"]} casos un panelista repitió su respuesta palabra por palabra en la '
+            f'ronda siguiente. El sistema les dio la misma etiqueta en <b>{r["iguales"]} de '
+            f'{r["n"]}</b>.</p>')
+
+
+def frase_parecido(panel):
+    v = [_coma(x) for x in datos.parecido_medio(panel)]
+    return (f'El parecido medio entre panelistas (en qué fracción de las preguntas de opción '
+            f'eligen lo mismo dos de ellos, en promedio) es, ronda a ronda, {" → ".join(v)}.')
 
 
 def envoltura(titulo, subtitulo, nav, cuerpo, pie_extra=""):
@@ -252,7 +366,7 @@ def envoltura(titulo, subtitulo, nav, cuerpo, pie_extra=""):
 <footer>
   <div class="wrap">
     <p>Documento de trabajo interno · {FECHA}. {pie_extra}
-    Generado desde la salida del pipeline; ningún número está escrito a mano.</p>
+    Las cifras de esta corrida se calculan desde la salida del pipeline.</p>
   </div>
 </footer>
 </body>
@@ -310,7 +424,7 @@ def pagina_panel(panel):
   <p>Una fila por panelista (el número es su código en el estudio: 301 es el panelista 1 del
   panel 3), una columna por pregunta. Las filas están ordenadas por parecido en la última ronda,
   así que los bloques contiguos son grupos que responden igual, y van en el mismo orden en las
-  dos cuadrículas. {contenido.LECTURA_RED.get(panel, '')}</p>
+  dos cuadrículas. {frase_parecido(panel)}</p>
   {cuadricula_postura(f)}
   {cuadricula_opciones(f, panel)}
 
@@ -330,10 +444,10 @@ def pagina_panel(panel):
 
 <section id="decisiones">
   <h2><span class="sec-n">03</span>Lo que hace falta decidir</h2>
-  <span class="audience">Para Emily</span>
-  <p class="lead">{n_decs} de las {len(contenido.DECISIONES)} decisiones de taxonomía abiertas
-  afectan a este panel. Ninguna requiere saber programación: son decisiones sobre cómo debe
-  estar definida la taxonomía.</p>
+  <span class="audience">Para la experta</span>
+  <p class="lead">{"Ninguna decisión de taxonomía abierta afecta a este panel." if not n_decs else
+  f"Decisiones de taxonomía abiertas que afectan a este panel: {n_decs}. No requieren saber "
+  "programación: son sobre cómo debe estar definida la taxonomía."}</p>
   <p class="lead">{contenido.CERRADAS}</p>
 {decs}
 </section>
@@ -513,7 +627,7 @@ def portada():
 
 <section id="metodo">
   <h2><span class="sec-n">02</span>Cómo se obtienen los números</h2>
-  <p>Los panelistas responden con texto libre. Emily define, para cada pregunta, el conjunto
+  <p>Los panelistas responden con texto libre. La experta define, para cada pregunta, el conjunto
   cerrado de respuestas posibles; un modelo de lenguaje alojado <b>en el servidor de la
   universidad</b> —los datos nunca salen de la infraestructura institucional— asigna cada
   respuesta a una de esas opciones; y se mide, ronda por ronda, cuánto se concentra el panel.
@@ -534,9 +648,9 @@ def portada():
   </table></div>
   <div class="callout">
     <span class="ct">Qué hay que hacer ahora, en orden</span>
-    <p><b>1. Segundo codificador</b> sobre la muestra de validación que ya codificó Emily (la
-    hoja B existe), para saber cuánto coinciden dos personas entre sí.
-    <br><b>2. Revisar P3_Q7 y P4_Q6</b> (Emily).
+    <p><b>1. Discutir los desacuerdos</b> entre los dos codificadores, empezando por las opciones
+    que se solapan («Yes» y «Yes, only…»).
+    <br><b>2. Revisar P3_Q7 y P4_Q6</b> (la experta).
     <br><b>3. Poner el veredicto</b> a la hoja de contraste con las síntesis de los
     facilitadores.</p>
   </div>
@@ -549,11 +663,13 @@ def portada():
   <div class="callout warn">{contenido.NOTA_CONFIANZA}</div>
 
   <h3>Consistencia <span class="est e-ok">Modelo actual</span></h3>
-  <p>Treinta panelistas repitieron su respuesta palabra por palabra entre rondas, y el sistema les
-  dio la misma etiqueta en los treinta casos: 24 de opción y 6 numéricas. Se cumple en el voto
-  consolidado y en cada una de las tres corridas por separado.</p>
+  {parrafo_repetidas()}
 
   {_parrafo_validacion()}
+
+  {parrafo_codificadores()}
+
+  {parrafo_publicado()}
 
   <h3>Contraste con los facilitadores <span class="est e-wip">Modelo anterior</span></h3>
   <p>Con el modelo anterior, las conclusiones coincidían con las síntesis escritas a mano, y en
@@ -566,12 +682,10 @@ def portada():
   <h3>Dos modelos distintos <span class="est e-wip">Modelo anterior</span></h3>
   <p>Se probaron dos sistemas de familias diferentes sobre las mismas 44 respuestas, con
   resultados equivalentes; de los ocho errores que le quedaban al elegido, siete eran
-  exactamente las mismas respuestas que fallaba el otro. Hoy el servidor de modelos rápido sirve
-  un solo modelo. Hay otros en la máquina, pero cargarlos ocupa memoria de GPU compartida y hay
-  que pedirlo antes.</p>
+  exactamente las mismas respuestas que fallaba el otro.</p>
 
   <h3>Qué es estable y qué no</h3>
-  <p>{contenido.ESTABILIDAD}</p>
+  {parrafo_estabilidad()}
   <p>{contenido.ESTABILIDAD_CONSECUENCIA}</p>
   {parrafo_conclusiones()}
 
@@ -587,17 +701,17 @@ def portada():
 
 
 def _parrafo_validacion():
-    """Portada: acuerdo con Emily de la corrida oficial (tools/validacion_emily.py)."""
+    """Portada: acuerdo con la experta de la corrida oficial (tools/validacion_emily.py)."""
     import json
     ruta = os.path.join(datos.RUTA_RESULTADOS, "validacion", "resumen.json")
     if not os.path.exists(ruta):
         return ('<h3>Acuerdo con la codificación manual <span class="est e-wip">Pendiente</span></h3>'
-                '<p>Esta corrida todavía no tiene la validación contra Emily.</p>')
+                '<p>Esta corrida todavía no tiene la validación contra la experta.</p>')
     with open(ruta, encoding="utf-8") as f:
         r = json.load(f)
     v = r["voto"]
     return f"""<h3>Acuerdo con la codificación manual <span class="est e-ok">Modelo actual</span></h3>
-  <p>Emily codificó a ciegas {r["n_hoja"]} respuestas, estratificadas por pregunta y ronda, sin ver
+  <p>La experta codificó a ciegas {r["n_hoja"]} respuestas, estratificadas por pregunta y ronda, sin ver
   nada del sistema; {r["n"]} tienen etiqueta. El voto coincide con ella en el
   <b>{_coma(100 * v["todas"]["acuerdo"], 1)} %</b> (κ {_coma(v["todas"]["kappa"])}):
   {_coma(100 * v["opciones"]["acuerdo"], 0)} % en las preguntas de opciones y
@@ -613,7 +727,7 @@ def _coma(x, d=2):
 
 
 def _seccion_calibracion(carpeta):
-    """Sección «Calibración con Emily»: corrida sin calibrar (la de las señales) contra la
+    """Sección «Calibración con la experta»: corrida sin calibrar (la de las señales) contra la
     calibrada (la carpeta de resultados). "" si son la misma o falta alguna validación."""
     import json
     import pandas as pd
@@ -644,11 +758,11 @@ def _seccion_calibracion(carpeta):
     adj = [x for x in r.get("avisos", []) if "adjudicada" in x]
     return f"""
 <section id="calibracion">
-  <h2><span class="sec-n">05</span>Calibración con Emily</h2>
-  <p class="lead">Las etiquetas de Emily de la ronda 1 (tres por pregunta) se pusieron en el prompt
+  <h2><span class="sec-n">05</span>Calibración con la experta</h2>
+  <p class="lead">Las etiquetas de la experta de la ronda 1 (tres por pregunta) se pusieron en el prompt
   como ejemplos, con una regla escrita para los totales semanales («4 horas, dos días a la semana»
-  = 8 horas a la semana). Las rondas 2 y 3 ({len(prueba)} respuestas) se guardaron aparte y se
-  midieron una sola vez. <b>En esas rondas el acuerdo con Emily pasa de {par(prueba)}</b>: la
+  = 8 horas a la semana). Las rondas 2 y 3 ({len(prueba)} respuestas) se guardaron aparte y la
+  configuración se congeló antes de medirlas. <b>En esas rondas el acuerdo con la experta pasa de {par(prueba)}</b>: la
   calibración corrige {mejora} respuestas y estropea {empeora}.</p>
   <div class="scroll"><table>
     <thead><tr><th>Respuestas</th><th>n</th><th>Sin calibrar → calibrado</th></tr></thead>
@@ -662,9 +776,9 @@ def _seccion_calibracion(carpeta):
   </table></div>
   <p>La mejora es modesta y, con {len(prueba)} respuestas, su intervalo llega a cero (intervalo y
   prueba de McNemar en docs/experimento_calibracion.md). Es la versión en producción: sobre toda
-  la muestra coincide con Emily en el {_coma(100 * v["acuerdo"], 1)} % (κ {_coma(v["kappa"])}), y
+  la muestra coincide con la experta en el {_coma(100 * v["acuerdo"], 1)} % (κ {_coma(v["kappa"])}), y
   de ella salen las conclusiones de los paneles.</p>
-  <p>Calibrar también trae las lecturas de quien codifica. Un ejemplo de Emily codifica un «Yes, …
+  <p>Calibrar también trae las lecturas de quien codifica. Un ejemplo de la experta codifica un «Yes, …
   However, it can not be so subjective» como «No, subjective posture», y el modelo empezó a leer
   igual respuestas parecidas: en P4_Q8 el empate de la ronda final aparece como mayoría en
   contra. {len(adj)} etiquetas de P3_Q1 se adjudicaron (docs/adjudicaciones.csv): las bandas de
@@ -674,7 +788,7 @@ def _seccion_calibracion(carpeta):
 
 
 def _seccion_validacion(carpeta, fs):
-    """Sección «Contra Emily»: acuerdo con la experta y señales contra el error (objetivo 2).
+    """Sección «Contra la experta»: acuerdo con la experta y señales contra el error (objetivo 2).
 
     Lee <res>/validacion/ (tools/validacion_emily.py); "" si todavía no hay validación.
     """
@@ -708,15 +822,15 @@ def _seccion_validacion(carpeta, fs):
     lista_tipos = "".join(f"<li>{n} {k}</li>" for k, n in sorted(tipos.items(), key=lambda kv: -kv[1]))
     return f"""
 <section id="experta">
-  <h2><span class="sec-n">04</span>Contra Emily</h2>
-  <p class="lead">Emily codificó a ciegas {r["n_hoja"]} respuestas de la muestra de validación, sin
+  <h2><span class="sec-n">04</span>Contra la experta</h2>
+  <p class="lead">La experta codificó a ciegas {r["n_hoja"]} respuestas de la muestra de validación, sin
   ver nada del modelo; {r["n"]} tienen etiqueta. Esta sección mide la corrida <b>sin calibrar</b>,
   la misma de las señales; la calibrada está en la sección 05. <b>El voto coincide con ella en el
   {pc(v["todas"]["acuerdo"], 1)}</b> (κ {_coma(v["todas"]["kappa"])}, IC 95 %
   {_coma(v["todas"]["kappa_ic"][0])}–{_coma(v["todas"]["kappa_ic"][1])}): {pc(v["opciones"]["acuerdo"])}
   en las preguntas de opciones y {pc(v["numericas"]["acuerdo"])} en las numéricas. En las preguntas
   sí/no, la postura coincide en el {pc(r["voto_postura"]["acuerdo"], 1)}.</p>
-  <p>Cada corrida suelta coincide con Emily casi igual que el voto ({pc(min(corr), 1)} a
+  <p>Cada corrida suelta coincide con la experta casi igual que el voto ({pc(min(corr), 1)} a
   {pc(max(corr), 1)}). De los {err} desacuerdos, <b>{sis} son idénticos en las cuatro corridas</b>:
   los errores del modelo son sobre todo sistemáticos y repetir no los muestra. Votar sirve para
   que las etiquetas sean repetibles, no para acertar más.</p>
@@ -729,7 +843,7 @@ def _seccion_validacion(carpeta, fs):
   dos vio ese eje.</p>
   <figure class="fig">{figuras.inline(ruta_svg)}
     <figcaption><b>A.</b> Qué tan bien ordena cada señal las respuestas en que el voto difiere de
-    Emily. La combinación conserva los pesos ajustados a la inestabilidad: no se tocó mirando
+    la experta. La combinación conserva los pesos ajustados a la inestabilidad: no se tocó mirando
     estas etiquetas. <b>B.</b> Qué parte de los errores encuentra una persona que revisa de más a
     menos sospechosas; el punto marca el 20 %.</figcaption></figure>
   <h3>Qué señales encuentran los errores</h3>
@@ -737,7 +851,7 @@ def _seccion_validacion(carpeta, fs):
   {s["comb"].detected_at_20:.0f} % de los errores revisando el 20 %; las <b>reglas de código</b>
   ({auc("R")}), el {s["R"].detected_at_20:.0f} %. Los <b>embeddings</b> ordenan mejor los errores de
   las preguntas de opciones ({auc("S4")}), con un intervalo ancho. Las <b>probabilidades del
-  modelo</b> apuntan al revés ({auc("S2")}): estaba más seguro justo en las etiquetas que Emily
+  modelo</b> apuntan al revés ({auc("S2")}): estaba más seguro justo en las etiquetas que la experta
   rechazó.</p>
   <p>La <b>inestabilidad</b>, que exige cuatro corridas, no ordena mejor ({auc("inest")}): de las
   {al["inestable"]["n"]} respuestas inestables {al["inestable"]["errores"]} son errores, pero ahí
@@ -771,7 +885,7 @@ def pagina_revision():
            '<li><a href="#problema">El problema</a></li>'
            '<li><a href="#senales">Las señales</a></li>'
            '<li><a href="#resultados">Resultados</a></li>'
-           '<li><a href="#experta">Contra Emily</a></li>'
+           '<li><a href="#experta">Contra la experta</a></li>'
            '<li><a href="#calibracion">Calibración</a></li>'
            '<li><a href="#falta">Qué falta</a></li>')
     if not carpetas:
@@ -825,7 +939,7 @@ def pagina_revision():
   persona debería revisar</b>.</p>
   <p>Hay dos pruebas. La primera es la <b>inestabilidad</b>: se corrió cuatro veces el mismo
   prompt y se marcó cada respuesta cuya etiqueta cambia entre corridas. La segunda, la que cuenta,
-  es el <b>error frente a Emily</b>, que codificó a ciegas una muestra de validación (sección 04).
+  es el <b>error frente a la experta</b>, que codificó a ciegas una muestra de validación (sección 04).
   Una buena señal debería poner esas respuestas al principio de la lista de revisión. El diseño
   se fijó por escrito el 9-11-2026, antes de calcular nada (docs/experimento_senales.md).</p>
 </section>
@@ -899,13 +1013,13 @@ def pagina_revision():
 {seccion_cal}
 <section id="falta">
   <h2><span class="sec-n">{"06" if seccion_cal else "05"}</span>Qué falta</h2>
-  <p><b>Un segundo codificador</b> sobre la misma muestra (la hoja B ya existe), para tener el
-  techo: cuánto coinciden dos personas entre sí. Sin eso, el acuerdo con Emily no tiene contra qué
-  compararse.</p>
+  <p><b>Discutir los desacuerdos entre los dos codificadores</b>. Los números están en
+  <a href="index.html#codificadores">«Dos personas y el sistema»</a>; falta decidir qué
+  desacuerdos son de lectura y cuáles piden aclarar la taxonomía.</p>
   <p>Los errores numéricos apuntan al instrumento más que al modelo: una pregunta que pide un
   número debería pedir también la unidad y el periodo. La calibración usa sólo las etiquetas de
-  Emily de la ronda 1; las rondas 2 y 3 se midieron una vez y el prompt no se volvió a tocar
-  mirándolas.</p>
+  la experta de la ronda 1; las reglas y la configuración del prompt no se tocaron mirando las rondas 2 y 3. Después de medir sólo se
+  corrigió un ejemplo, al adjudicar una etiqueta de la ronda 1 de P3_Q1.</p>
 </section>
 '''
     return envoltura("Qué revisar a mano",

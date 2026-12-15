@@ -154,6 +154,7 @@ def categorical_consensus(df):
 # cuando el modelo devolvió "none"/"other"/"count"; una unidad válida del modelo manda.
 _TIME_NOUN = re.compile(r"\b(hours?|horas?|hrs?)\b", re.I)
 _OTHER_NOUN = re.compile(r"\b(patients?|pacientes?|students?|estudiantes?|cases?|casos?)\b", re.I)
+_STUDENT_NOUN = re.compile(r"\b(students?|estudiantes?)\b", re.I)
 _PERIOD = [
     ("hours/day",    re.compile(r"(per|each|a|/)\s*day|daily|al d[ií]a|por d[ií]a|diaria?s?", re.I)),
     ("hours/week",   re.compile(r"(per|each|a|/)\s*week|weekly|a la semana|por semana|semanal", re.I)),
@@ -171,7 +172,13 @@ def unit_from_raw(value_raw, model_unit):
     raw = "" if value_raw is None or (isinstance(value_raw, float) and pd.isna(value_raw)) else str(value_raw)
     if not _TIME_NOUN.search(raw):
         # no habla de horas: "20 cardiovascular patients", "10 patients per week", "50"
-        return (model_unit or "none"), ("other_noun" if _OTHER_NOUN.search(raw) else "unstated")
+        if not _OTHER_NOUN.search(raw):
+            return (model_unit or "none"), "unstated"
+        # Dice qué cuenta, y no son horas. Con "none" o "count" to_question_unit supondría la
+        # unidad de la pregunta: "10 patients per week" entró como 10 horas en P1_Q6 (14-12-2026).
+        if model_unit == "other":
+            return "other", "other_noun"
+        return ("students" if _STUDENT_NOUN.search(raw) else "other"), "other_noun"
     for unit, rx in _PERIOD:
         if rx.search(raw):
             return unit, "raw_text"
@@ -206,7 +213,7 @@ def _parse_band_range(rng):
     """'1-2' -> [1,2]; '>6' -> (6,inf); '>=6' -> [6,inf); '<=5' -> (-inf,5]; '50' -> [50,50].
     Texto no numérico -> None.  Devuelve (lo, hi, lo_abierto, hi_abierto).
 
-    Los operadores con igual (>=, <=, ≥, ≤) NO son un adorno: el documento v2 de Emily los usa
+    Los operadores con igual (>=, <=, ≥, ≤) NO son un adorno: el documento v2 de la experta los usa
     en la mayoría de las bandas ('Intensive: >=6', 'Minimal: <=5'). Antes esta función sólo
     reconocía '>' y '<', así que '>=6' no parseaba, la banda se descartaba entera y los valores
     que le correspondían caían en la banda vecina por el criterio de borde más cercano — sin
@@ -237,7 +244,7 @@ def derive_band(value, bands):
     """
     Banda desde el valor en la unidad de la pregunta. Si el valor cae en un hueco entre bandas
     (p. ej. 5.5 con bandas 3-5 / 6-8), se asigna la banda con el borde más cercano y se marca
-    con derive_band.last_gap = True (la Fase 1 define bordes contiguos con Emily).
+    con derive_band.last_gap = True (la Fase 1 define bordes contiguos con la experta).
     """
     derive_band.last_gap = False
     if value is None or (isinstance(value, float) and pd.isna(value)):

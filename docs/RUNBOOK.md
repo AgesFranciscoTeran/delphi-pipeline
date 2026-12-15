@@ -82,7 +82,7 @@ ls datos/          # dataset_prueba.xlsx y validation_emily_done.xlsx
 ```
 
 Si falta `validation_emily_done.xlsx`, buscarlo en la corrida anterior (`Resultados_v1_*/`) o
-pedírselo a Emily. Sin él no se puede correr el paso 4.
+pedírselo a la experta. Sin él no se puede correr el paso 4.
 
 ---
 
@@ -157,7 +157,7 @@ Referencia: 30/30 (100 %) en la corrida del 30-08. Era 82 % antes de corregir la
 
 ---
 
-## 4. Kappa contra las etiquetas de Emily
+## 4. Kappa contra las etiquetas de la experta
 
 > **Validación formal v4 (28-09-2026).** Las 44 etiquetas de `validation_emily_done.xlsx` se
 > hicieron contra una taxonomía anterior y ya no sirven para el κ (ver sitio, «Confiabilidad»).
@@ -188,11 +188,11 @@ formato) con exactitud indistinguible. La universidad dejó de servir Gemma y el
 trabajo pasó a ser `zai-org/GLM-5.3-Flash`, así que esa decisión ya no describe lo que corre.
 
 Rehacerla es parte de lo pendiente, pero **primero hay que cerrar la taxonomía**: el modo (a)
-puntúa contra las 44 etiquetas de Emily, que están hechas contra las opciones anteriores y
+puntúa contra las 44 etiquetas de la experta, que están hechas contra las opciones anteriores y
 dejan de ser un patrón válido con la v2.
 
 ```bash
-# (a) DECIDE: los dos modelos sobre los MISMOS ítems que etiquetó Emily
+# (a) DECIDE: los dos modelos sobre los MISMOS ítems que etiquetó la experta
 python3 pipeline/compare_models.py datos/validation_emily_done.xlsx
 python3 pipeline/score_validation.py datos/validation_emily_done.xlsx Resultados/model_comparison.csv
 
@@ -201,7 +201,7 @@ python3 pipeline/compare_models.py
 ```
 
 Las columnas `gemma` / `deepseek` traen la etiqueta comparable con el gold (la OPCIÓN en
-categóricas, la BANDA en numéricas); el número crudo va aparte. Emily etiqueta bandas: comparar
+categóricas, la BANDA en numéricas); el número crudo va aparte. La experta etiqueta bandas: comparar
 «8 hours/day» contra «Moderate» daría un kappa de cero por comparar cosas distintas.
 
 ---
@@ -246,7 +246,7 @@ Las corridas k se lanzan con `tools/correr_k.sh <origen> <destino> 3`.
 
 ## 8. Lo que esta corrida NO resuelve
 
-- **La taxonomía** (contenido de Emily): postura + calificadores, umbrales de depuración, bandas
+- **La taxonomía** (contenido de la experta): postura + calificadores, umbrales de depuración, bandas
   contiguas, P1_Q3 como abierta, opción «mixto». Son las ocho decisiones de la Fase 1.
 - **Los criterios de consenso**: los umbrales de `config.py` son provisionales. La Fase 2 los fija
   con la literatura Delphi (acuerdo + estabilidad entre rondas), y hay que fijarlos **antes** de

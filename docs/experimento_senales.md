@@ -111,7 +111,7 @@ AUC / % detectado revisando el 20 % (todas las respuestas):
   menos de la mitad de las inestables revisando el 20 %. Con 24 positivos, *se aparta* es muy
   ruidoso (la combinación con validación cruzada cae a 0,52).
 
-Pendiente: objetivo 2 (error contra las etiquetas de Emily), que es la prueba que cuenta.
+Pendiente: objetivo 2 (error contra las etiquetas de la experta), que es la prueba que cuenta.
 
 **12-11-2026 — corrección del objetivo.** Las etapas 1 y 2 medían la inestabilidad con la banda
 que escribe el modelo (`band`), que a veces queda vacía aunque el número esté extraído («4
@@ -132,8 +132,8 @@ Los «números perdidos» de la etapa 1 eran, en su mayoría, un artefacto de es
 - Límite de S3: se le mostró la banda del modelo; en las respuestas con número pero banda nula
   vio «no number / no band was assigned». Afecta a pocas respuestas; no se repite la llamada.
 
-**03-12-2026 — objetivo 2, error contra Emily** (`tools/validacion_emily.py`, salida en
-`Resultados_v4f/validacion/`; sin llamadas al GLM). Hoja ciega de Emily, 244 respuestas; 242 con
+**03-12-2026 — objetivo 2, error contra la experta** (`tools/validacion_emily.py`, salida en
+`Resultados_v4f/validacion/`; sin llamadas al GLM). Hoja ciega de la experta, 244 respuestas; 242 con
 etiqueta (dos vacías). Lectura de la hoja:
 
 - Las etiquetas se ubican por el **texto** de la opción en la taxonomía vigente: en P1_Q3 y P3_Q3
@@ -154,8 +154,15 @@ La combinación conserva los pesos ajustados a la inestabilidad (objetivo 1); ni
 tocó. El pipeline tampoco: los errores numéricos (periodo ambiguo, números no extraídos) quedan
 como hallazgo del instrumento, no como algo que corregir mirando estas etiquetas.
 
-**05-12-2026 — adjudicaciones.** Dos etiquetas de Emily en P3_Q1 (bandas por día) se adjudicaron
+**05-12-2026 — adjudicaciones.** Dos etiquetas de la experta en P3_Q1 (bandas por día) se adjudicaron
 (`docs/adjudicaciones.csv`, ver `docs/experimento_calibracion.md`). Objetivo 2 recalculado: voto
 78,5 % (κ 0,77), 52 errores (42 idénticos en las cuatro corridas); AUC contra el error:
 combinación 0,63, reglas 0,61, rasgos 0,58, cita 0,54, inestabilidad 0,58, embeddings 0,67,
 probabilidades 0,31, longitud 0,43. Ninguna conclusión cambia.
+
+**14-12-2026 — regla de unidad corregida.** Un número que cuenta otra cosa («20 cardiovascular
+patients») ya no toma la unidad de la pregunta (ver `docs/experimento_calibracion.md`). Cambian dos
+respuestas de P1_Q6 y se recalculó todo, sin volver a llamar al GLM ni a los embeddings. Objetivo 1:
+38 inestables (antes 39); reglas AUC 0,67 (55 % al 20 %), combinación 0,66, rasgos 0,58, cita 0,56,
+embeddings 0,61, probabilidades 0,47, longitud 0,45. Objetivo 2: 52 errores, igual; combinación
+0,62, reglas 0,62, rasgos 0,57; el resto no cambia. Ninguna conclusión cambia.
